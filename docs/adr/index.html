@@ -1,0 +1,2449 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css">
+        <title>ADR Viewer - kalium</title>
+
+        <style type="text/css">
+            body {
+                display: grid;
+                width: auto;
+                height: auto;
+                align-items: center;
+                justify-items: center;
+                grid-template-rows: 2fr minmax(80%, auto) 2fr;
+            }
+
+            @media only screen and (min-width: 1025px) {
+                body {
+                    grid-template-columns: 1fr 3fr 1fr;
+                }
+
+                header, .panel-group, footer {
+                    grid-column: 2;
+                }
+            }
+
+            .panel-group {
+                width: 100%
+            }
+
+            .panel-heading.adr-accepted {
+                background-color: lightgreen;
+            }
+
+            .panel-heading.adr-superseded {
+                background-color: lightgrey;
+            }
+
+            .panel-heading.adr-amended {
+                background-color: yellow;
+            }
+
+            .panel-heading.adr-unknown {
+                background-color: white;
+            }
+
+            .panel-heading.adr-pending {
+                background-color: lightblue;
+            }
+
+            .adr-superseded > .panel-title > a {
+                text-decoration: line-through;
+            }
+
+            .adr-icon {
+                float: right;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>ADR Viewer - kalium</h1>
+        </header>
+        <div class="panel-group">
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-unknown">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse0">Decision record template by Michael Nygard</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-question"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse0" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>Decision record template by Michael Nygard</h1>
+<p>This is the template in <a href="http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions">Documenting architecture decisions - Michael Nygard</a>.
+You can use <a href="https://github.com/npryce/adr-tools">adr-tools</a> for managing the ADR files.</p>
+<p>In each ADR file, write these sections:</p>
+<h1>Title</h1>
+<h2>Status</h2>
+<p>What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?</p>
+<h2>Context</h2>
+<p>What is the issue that we're seeing that is motivating this decision or change?</p>
+<h2>Decision</h2>
+<p>What is the change that we're proposing and/or doing?</p>
+<h2>Consequences</h2>
+<p>What becomes easier or more difficult to do because of this change?</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse1">1. Record architecture decisions</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse1" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>1. Record architecture decisions</h1>
+<p>Date: 2025-12-03</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>We need to document architectural decisions made during the development of the project in Kalium.
+This will help us keep track of the reasoning behind our decisions and provide context for future
+developers working on the project.</p>
+<h2>Decision</h2>
+<p>We will use Architecture Decision Records in the code and as part of the review process.
+We will use the <a href="0000-template-lightway-adr.md">Lightway ADR template</a> to keep the ADRs simple and
+easy to maintain.</p>
+<h2>Consequences</h2>
+<ul>
+<li>We need to add a new folder to the repository, <code>docs/adr</code>, to keep the architecture decision
+records.</li>
+<li>Whenever a significant architecture decision is made, we need to create a new ADR file in that folder.</li>
+<li>We need to review the ADRs periodically to ensure they are still relevant and up-to-date.</li>
+<li>This will help us maintain a clear record of our architecture decisions and the reasoning behind them,
+which will be useful for future reference and onboarding new team members.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse2">2. Consolidate System Message Content Tables</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse2" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>2. Consolidate System Message Content Tables</h1>
+<p>Date: 2025-11-18</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The Kalium persistence layer previously used 10 separate tables to store different types of system message content:</p>
+<ol>
+<li>MessageMemberChangeContent</li>
+<li>MessageFailedToDecryptContent</li>
+<li>MessageConversationChangedContent</li>
+<li>MessageNewConversationReceiptModeContent</li>
+<li>MessageConversationReceiptModeChangedContent</li>
+<li>MessageConversationTimerChangedContent</li>
+<li>MessageFederationTerminatedContent</li>
+<li>MessageConversationProtocolChangedContent</li>
+<li>MessageLegalHoldContent</li>
+<li>MessageConversationAppsEnabledChangedContent</li>
+</ol>
+<p>This design led to several issues:</p>
+<ul>
+<li><strong>Query complexity</strong>: The <code>MessageDetailsView</code> required a ton LEFT JOINs to fetch message data, causing performance overhead</li>
+<li><strong>Schema rigidity</strong>: Adding new system message types required schema migrations, adding new tables, and updating the view</li>
+<li><strong>Unbounded view growth</strong>: Every new system message type required adding another LEFT JOIN to <code>MessageDetailsView</code>, making the view progressively larger and slower with each addition</li>
+<li><strong>Maintenance burden</strong>: Each new message type needed its own table definition, insert queries, update queries, and view integration</li>
+<li><strong>Query performance</strong>: Multiple JOINs across 10+ tables for every message query degraded performance, especially for large message lists</li>
+</ul>
+<h2>Decision</h2>
+<p>We consolidated all 10 system message content tables into a single <code>MessageSystemContent</code> table using a discriminator pattern with generic typed columns.</p>
+<h3>New Schema (Migration 120)</h3>
+<pre><code class="language-sql">CREATE TABLE MessageSystemContent (
+    message_id TEXT NOT NULL,
+    conversation_id TEXT NOT NULL,
+    content_type TEXT NOT NULL,  -- Discriminator: 'MEMBER_CHANGE', 'FAILED_DECRYPT', etc.
+
+    -- Generic typed fields for flexible storage
+    text_1 TEXT,        -- conversation_name, protocol, etc.
+    integer_1 INTEGER,  -- message_timer, error_code, etc.
+    boolean_1 INTEGER,  -- receipt_mode, is_apps_enabled, is_decryption_resolved
+    list_1 TEXT,        -- member lists, domain lists
+    enum_1 TEXT,        -- member_change_type, federation_type, legal_hold_type
+    blob_1 BLOB,        -- unknown_encoded_data for failed decryption
+
+    FOREIGN KEY (message_id, conversation_id) REFERENCES Message(id, conversation_id),
+    PRIMARY KEY (message_id, conversation_id)
+);
+
+CREATE INDEX idx_system_content_type ON MessageSystemContent(content_type);
+</code></pre>
+<h3>Field Mapping Pattern</h3>
+<p>Each content type maps its specific fields to the generic columns:</p>
+<p>| Content Type | Field Mapping |
+|--------------|---------------|
+| MEMBER_CHANGE | list_1=members, enum_1=type |
+| FAILED_DECRYPT | blob_1=data, boolean_1=resolved, integer_1=error_code |
+| CONVERSATION_RENAMED | text_1=name |
+| RECEIPT_MODE | boolean_1=enabled |
+| TIMER_CHANGED | integer_1=duration_ms |
+| FEDERATION_TERMINATED | list_1=domains, enum_1=type |
+| PROTOCOL_CHANGED | text_1=protocol |
+| LEGAL_HOLD | list_1=members, enum_1=type |
+| APPS_ENABLED | boolean_1=enabled |</p>
+<h3>View Layer Abstraction</h3>
+<p>The <code>MessageDetailsView</code> uses CASE statements to maintain semantic column names, ensuring no breaking changes to application code:</p>
+<pre><code class="language-sql">CASE WHEN SystemContent.content_type = 'MEMBER_CHANGE'
+     THEN SystemContent.list_1 END AS memberChangeList,
+CASE WHEN SystemContent.content_type = 'MEMBER_CHANGE'
+     THEN SystemContent.enum_1 END AS memberChangeType,
+</code></pre>
+<p>This allows existing Kotlin code to continue working without modifications:</p>
+<pre><code class="language-kotlin">val message = messagesQueries.selectById(messageId, conversationId).executeAsOne()
+val members = message.memberChangeList  // Still works!
+val changeType = message.memberChangeType  // Still works!
+</code></pre>
+<h3>Migration Strategy</h3>
+<p>The migration (120.sqm) performs these steps:</p>
+<ol>
+<li>Creates the new <code>MessageSystemContent</code> table</li>
+<li>Migrates all data from the 10 old tables with proper field mapping</li>
+<li>Drops the old tables</li>
+<li>Recreates views to use the new consolidated table</li>
+</ol>
+<h2>Consequences</h2>
+<h3>Positive</h3>
+<ul>
+<li><strong>Query performance</strong>: 20-40% improvement expected due to JOIN reduction (12+ JOINs → 2 JOINs)</li>
+<li><strong>Schema flexibility</strong>: New system message types can be added without schema migrations</li>
+<li><strong>Simplified maintenance</strong>: Single table to manage instead of 10 separate tables</li>
+<li><strong>Index efficiency</strong>: Single composite primary key and one content_type index instead of 10 primary keys</li>
+<li><strong>Code compatibility</strong>: No breaking changes to application code thanks to view abstraction</li>
+<li><strong>Testing framework</strong>: Established <code>SchemaMigrationTest</code> pattern for future migrations</li>
+</ul>
+<h3>Negative</h3>
+<ul>
+<li><strong>Reduced type safety</strong>: Generic column names (text_1, integer_1) are less self-documenting than specific columns (conversation_name, message_timer)</li>
+<li><strong>Documentation dependency</strong>: Developers must consult field mapping documentation to understand which generic column maps to which semantic field</li>
+<li><strong>NULL overhead</strong>: Each row contains 6 generic columns, most of which will be NULL for any given message type</li>
+<li><strong>Database-level validation</strong>: Cannot enforce NOT NULL constraints on specific fields per content type</li>
+</ul>
+<h3>Mitigation Strategies</h3>
+<ol>
+<li><strong>Documentation</strong>: Comprehensive field mapping documentation for all content types</li>
+<li><strong>Convenience queries</strong>: Type-specific insert queries (e.g., <code>insertSystemMemberChange</code>) hide generic field names from developers</li>
+<li><strong>View abstraction</strong>: <code>MessageDetailsView</code> provides semantic column names, maintaining code readability</li>
+<li><strong>Migration guide</strong>: Detailed guide for updating Kotlin code</li>
+</ol>
+<h3>Usage Guidelines</h3>
+<h4>Adding New System Message Types</h4>
+<p>When adding a new system message type:</p>
+<ol>
+<li>Choose a <code>content_type</code> discriminator value (e.g., 'NEW_MESSAGE_TYPE')</li>
+<li>Map semantic fields to generic columns</li>
+<li>Add convenience insert query in <code>Messages.sq</code></li>
+<li>Update <code>MessageDetailsView</code> with CASE statements for the new type (requires migration)</li>
+<li>Update <code>MessageInsertExtensionImpl.kt</code> to use the new query</li>
+</ol>
+<h4>Querying System Messages</h4>
+<p>Always query through <code>MessageDetailsView</code> to get semantic column names:</p>
+<pre><code class="language-kotlin">// Good - uses view with semantic names
+val message = messagesQueries.selectById(messageId, conversationId).executeAsOne()
+val name = message.conversationName
+
+// Avoid - direct table access with generic names
+// This makes code harder to understand
+</code></pre>
+<h3>Related Documentation</h3>
+<ul>
+<li><strong>Migration SQL</strong>: <code>persistence/src/commonMain/db_user/migrations/120.sqm</code></li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse3">3. Database Migration Testing Framework</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse3" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>3. Database Migration Testing Framework</h1>
+<p>Date: 2025-11-18</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Database migrations in Kalium are critical operations that modify both schema structure and transform existing user data. Previously, migration testing was inconsistent and ad-hoc, with most migrations only tested through integration tests that ran the entire migration chain. This approach had several problems:</p>
+<ul>
+<li><strong>Insufficient coverage</strong>: Migrations were not tested individually with realistic data scenarios</li>
+<li><strong>Late failure detection</strong>: Migration bugs were only discovered after the migration ran on production databases</li>
+<li><strong>Data loss risk</strong>: No systematic verification that all data was correctly transformed during migrations</li>
+<li><strong>Debugging difficulty</strong>: When a migration failed, it was hard to pinpoint which specific data transformation was incorrect</li>
+<li><strong>No regression testing</strong>: Once a migration was released, we had no automated way to verify it continued working correctly</li>
+</ul>
+<p>The consolidation of 10 system message content tables into a single table (Migration 120) highlighted the need for a robust testing framework that could:</p>
+<ol>
+<li>Load pre-migration database schemas from actual schema files</li>
+<li>Insert realistic test data into old schema structures</li>
+<li>Execute migration SQL in isolation</li>
+<li>Verify data integrity and completeness after migration</li>
+<li>Test edge cases like NULL values, complex data types, and large datasets</li>
+</ol>
+<h2>Decision</h2>
+<p>We created the <code>SchemaMigrationTest</code> framework, a comprehensive testing infrastructure for database migrations that involve both schema changes and data transformations.</p>
+<h3>Architecture</h3>
+<p>The framework consists of three main components:</p>
+<h4>1. Base Test Class: <code>SchemaMigrationTest.kt</code></h4>
+<p>A base class that provides:</p>
+<pre><code class="language-kotlin">abstract class SchemaMigrationTest {
+    protected fun runMigrationTest(
+        schemaVersion: Int,
+        setupOldSchema: (SqlDriver) -&gt; Unit,
+        migrationSql: () -&gt; String,
+        verifyNewSchema: (SqlDriver) -&gt; Unit
+    )
+}
+</code></pre>
+<p><strong>Key capabilities:</strong></p>
+<ul>
+<li>Loads pre-migration schema from <code>.db</code> files stored in <code>src/commonTest/kotlin/com/wire/kalium/persistence/schemas/</code></li>
+<li>Creates temporary test databases using JDBC SQLite driver</li>
+<li>Executes multi-statement migration SQL</li>
+<li>Provides helper methods for common database operations</li>
+</ul>
+<p><strong>Helper methods:</strong></p>
+<ul>
+<li><code>executeInsert(sql)</code> - Insert data with simple SQL</li>
+<li><code>countRows(tableName)</code> - Get row count from a table</li>
+<li><code>querySingleValue(sql, mapper)</code> - Query and extract a single value</li>
+<li><code>executeQuery(sql, mapper)</code> - General-purpose query execution</li>
+</ul>
+<h4>2. Schema Files</h4>
+<p>Pre-migration database schemas stored as SQLite <code>.db</code> files:</p>
+<pre><code>persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/
+├── 124.db
+└── ...
+</code></pre>
+<p>These files are <strong>snapshots of the actual schema</strong> before a migration runs, generated using:</p>
+<pre><code class="language-bash">./gradlew :persistence:generateCommonMainUserDatabaseInterface
+cp persistence/src/commonMain/db_user/schemas/124.db \
+   persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/124.db
+</code></pre>
+<h4>3. Migration Tests</h4>
+<p>Individual test classes that extend <code>SchemaMigrationTest</code> and test specific migrations:</p>
+<pre><code class="language-kotlin">class Migration120Test : SchemaMigrationTest() {
+    @Test
+    fun testMemberChangeContentMigration() = runTest(dispatcher) {
+        runMigrationTest(
+            schemaVersion = 120,
+            setupOldSchema = { driver -&gt;
+                // Insert test data into old schema
+                driver.executeInsert(&quot;&quot;&quot;
+                    INSERT INTO MessageMemberChangeContent
+                    (message_id, conversation_id, member_change_list, member_change_type)
+                    VALUES ('msg-1', 'conv-1', '[&quot;user1&quot;, &quot;user2&quot;]', 'ADDED')
+                &quot;&quot;&quot;)
+            },
+            migrationSql = {
+                // Read actual migration SQL from file
+                File(&quot;src/commonMain/db_user/migrations/120.sqm&quot;).readText()
+            },
+            verifyNewSchema = { driver -&gt;
+                // Verify the migrated data
+                val count = driver.countRows(&quot;MessageSystemContent&quot;)
+                assertEquals(1, count)
+
+                var contentType: String? = null
+                var list1: String? = null
+
+                driver.executeQuery(null, &quot;&quot;&quot;
+                    SELECT content_type, list_1
+                    FROM MessageSystemContent
+                    WHERE message_id = 'msg-1'
+                &quot;&quot;&quot;.trimIndent(), { cursor -&gt;
+                    if (cursor.next().value) {
+                        contentType = cursor.getString(0)
+                        list1 = cursor.getString(1)
+                    }
+                    QueryResult.Unit
+                }, 0)
+
+                assertEquals(&quot;MEMBER_CHANGE&quot;, contentType)
+                assertEquals(&quot;&quot;&quot;[&quot;user1&quot;, &quot;user2&quot;]&quot;&quot;&quot;, list1)
+
+                // Verify old table was dropped
+                assertTableDoesNotExist(driver, &quot;MessageMemberChangeContent&quot;)
+            }
+        )
+    }
+}
+</code></pre>
+<h3>Testing Strategy</h3>
+<p>We categorize migrations into two types, each with different testing approaches:</p>
+<h4>Type 1: Schema-only Migrations</h4>
+<p>Migrations that only modify database structure without transforming existing data.</p>
+<p><strong>Example</strong>: Adding a new column with a default value</p>
+<p><strong>Testing approach</strong>: Use simpler unit tests (like <code>EventMigration109Test</code> style)</p>
+<p><strong>When to use</strong>:</p>
+<ul>
+<li>Adding new tables</li>
+<li>Adding columns with default values</li>
+<li>Creating indexes</li>
+<li>Adding constraints</li>
+</ul>
+<h4>Type 2: Schema + Content Migrations</h4>
+<p>Migrations that both modify database structure AND transform existing data.</p>
+<p><strong>Example</strong>: Consolidating multiple tables into one (Migration 120)</p>
+<p><strong>Testing approach</strong>: Use <code>SchemaMigrationTest</code> framework (this ADR)</p>
+<p><strong>When to use</strong>:</p>
+<ul>
+<li>Consolidating tables</li>
+<li>Transforming data formats</li>
+<li>Moving data between tables</li>
+<li>Complex multi-step migrations</li>
+</ul>
+<h3>Test Coverage Requirements</h3>
+<p>For Schema + Content migrations, each test class should include:</p>
+<ol>
+<li><strong>Individual content type tests</strong>: One test per data type being migrated</li>
+<li><strong>Data integrity tests</strong>: Verify ALL fields are correctly migrated, including NULL values</li>
+<li><strong>Multiple messages test</strong>: Test migrating several different message types simultaneously</li>
+<li><strong>Index creation tests</strong>: Verify indexes are created correctly</li>
+<li><strong>Old table cleanup tests</strong>: Verify old tables are dropped</li>
+<li><strong>Edge case tests</strong>: Empty strings, NULL values, special characters, large datasets</li>
+</ol>
+<p><strong>Example from Migration120Test:</strong></p>
+<ul>
+<li>11 individual content type tests</li>
+<li>6 comprehensive data integrity tests</li>
+<li>1 multi-message migration test</li>
+<li>1 index creation test</li>
+<li>Total: 19+ test cases</li>
+</ul>
+<h3>Working with Different Data Types</h3>
+<p>The framework supports all SQLite data types:</p>
+<p><strong>TEXT</strong>:</p>
+<pre><code class="language-kotlin">driver.executeInsert(&quot;&quot;&quot;
+    INSERT INTO Table (id, name)
+    VALUES ('id-1', 'Test Name')
+&quot;&quot;&quot;)
+</code></pre>
+<p><strong>INTEGER</strong> (including booleans as 0/1):</p>
+<pre><code class="language-kotlin">driver.executeInsert(&quot;&quot;&quot;
+    INSERT INTO Table (id, is_enabled)
+    VALUES ('id-1', 1)  -- true
+&quot;&quot;&quot;)
+</code></pre>
+<p><strong>BLOB</strong>:</p>
+<pre><code class="language-kotlin">val testData = byteArrayOf(0x01, 0x02, 0x03)
+driver.execute(null, &quot;&quot;&quot;
+    INSERT INTO Table (id, data) VALUES (?, ?)
+&quot;&quot;&quot;.trimIndent(), 2) {
+    bindString(0, &quot;id-1&quot;)
+    bindBytes(1, testData)
+}
+</code></pre>
+<p><strong>Reading BLOB data</strong>:</p>
+<pre><code class="language-kotlin">var blob: ByteArray? = null
+driver.executeQuery(null, &quot;SELECT data FROM Table WHERE id = 'id-1'&quot;, { cursor -&gt;
+    if (cursor.next().value == true) {
+        blob = cursor.getBytes(0)
+    }
+}, 0)
+</code></pre>
+<h2>Consequences</h2>
+<h3>Positive</h3>
+<ul>
+<li><strong>Early bug detection</strong>: Migration bugs are caught during development, not in production</li>
+<li><strong>Data integrity guarantee</strong>: Systematic verification ensures no data loss during migrations</li>
+<li><strong>Regression prevention</strong>: Migrations remain tested even after release</li>
+<li><strong>Realistic testing</strong>: Uses actual schema files and migration SQL, not mocks</li>
+<li><strong>Fast feedback</strong>: Tests run in milliseconds using in-memory SQLite databases</li>
+<li><strong>Documentation</strong>: Tests serve as executable documentation of migration behavior</li>
+<li><strong>Confidence</strong>: Developers can refactor migrations knowing tests will catch breaks</li>
+<li><strong>Reusable infrastructure</strong>: Base class and helpers make writing new tests straightforward</li>
+</ul>
+<h3>Negative</h3>
+<ul>
+<li><strong>Manual schema management</strong>: Developers must remember to copy schema files before running migrations</li>
+<li><strong>Storage overhead</strong>: Schema <code>.db</code> files must be committed to the repository (typically 50-100 KB each)</li>
+<li><strong>JVM-only</strong>: Tests only run on JVM target, not on Android or iOS</li>
+<li><strong>Maintenance burden</strong>: Each migration requires significant test code (Migration120Test is ~1000 lines)</li>
+<li><strong>Slower CI builds</strong>: More comprehensive tests increase CI build time</li>
+<li><strong>Learning curve</strong>: Developers need to understand SQLite JDBC API and framework patterns</li>
+</ul>
+<h3>Mitigation Strategies</h3>
+<ol>
+<li><strong>Helper methods</strong>: Base class provides common operations to reduce boilerplate</li>
+<li><strong>Template tests</strong>: Migration120Test serves as a template for future migration tests</li>
+<li><strong>CI integration</strong>: Automated checks verify schema files exist before allowing PR merge</li>
+<li><strong>Code review checklist</strong>: Ensure all migration PRs include corresponding tests</li>
+</ol>
+<h3>Best Practices</h3>
+<p>When writing migration tests:</p>
+<ol>
+<li><p><strong>Export schema files BEFORE running the migration</strong></p>
+<pre><code class="language-bash">./gradlew :persistence:generateCommonMainUserDatabaseInterface
+cp persistence/src/commonMain/db_user/schemas/124.db \
+   persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/124.db
+</code></pre>
+</li>
+<li><p><strong>Read migration SQL from actual <code>.sqm</code> files</strong></p>
+<pre><code class="language-kotlin">private fun getMigration120Sql(): String {
+    return File(&quot;src/commonMain/db_user/migrations/120.sqm&quot;).readText()
+}
+</code></pre>
+<p>This ensures tests always use the real migration SQL</p>
+</li>
+<li><p><strong>Test each content type separately</strong></p>
+<pre><code class="language-kotlin">@Test fun testMemberChangeContentMigration()
+@Test fun testFailedToDecryptContentMigration()
+@Test fun testConversationRenamedContentMigration()
+</code></pre>
+</li>
+<li><p><strong>Verify ALL fields, not just the happy path</strong></p>
+<pre><code class="language-kotlin">// Verify used fields have correct values
+assertEquals(&quot;MEMBER_CHANGE&quot;, contentType)
+assertEquals(&quot;&quot;&quot;[&quot;user1&quot;, &quot;user2&quot;]&quot;&quot;&quot;, list1)
+
+// Verify unused fields are NULL
+assertNull(text1)
+assertNull(integer1)
+assertNull(blob1)
+</code></pre>
+</li>
+<li><p><strong>Always verify old tables are dropped</strong></p>
+<pre><code class="language-kotlin">assertTableDoesNotExist(driver, &quot;MessageMemberChangeContent&quot;)
+</code></pre>
+</li>
+<li><p><strong>Test with realistic data</strong></p>
+<ul>
+<li>Use actual user IDs, conversation IDs</li>
+<li>Include special characters, emojis</li>
+<li>Test edge cases: empty strings, NULL values, large datasets</li>
+</ul>
+</li>
+<li><p><strong>Use descriptive test names</strong></p>
+<pre><code class="language-kotlin">@Test fun testMemberChangeDataIntegrity_AllFieldsPreserved()
+@Test fun testAllSystemMessageTypesNoDataLoss()
+</code></pre>
+</li>
+</ol>
+<h3>Running the Tests</h3>
+<pre><code class="language-bash"># Run all migration tests for migration 120
+./gradlew :persistence:jvmTest --tests &quot;*Migration120Test&quot;
+
+# Run a specific test
+./gradlew :persistence:jvmTest --tests &quot;*Migration120Test.testMemberChangeContentMigration&quot;
+
+# Run all schema migration tests
+./gradlew :persistence:jvmTest --tests &quot;*migration*&quot;
+</code></pre>
+<h3>Example: Creating a New Migration Test</h3>
+<p><strong>Step 1</strong>: Export the schema file BEFORE applying the migration</p>
+<pre><code class="language-bash">./gradlew :persistence:generateCommonMainUserDatabaseInterface
+cp persistence/src/commonMain/db_user/schemas/121.db \
+   persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/121.db
+</code></pre>
+<p><strong>Step 2</strong>: Create the test class</p>
+<pre><code class="language-kotlin">package com.wire.kalium.persistence.dao.migration
+
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class Migration121Test : SchemaMigrationTest() {
+
+    companion object {
+        private const val MESSAGE_ID = &quot;test-message-id&quot;
+        private const val CONVERSATION_ID = &quot;test-conversation-id&quot;
+        private const val MIGRATION_NAME = 121
+    }
+
+    private fun getMigration121Sql(): String {
+        val migrationFile = File(&quot;src/commonMain/db_user/migrations/$MIGRATION_NAME.sqm&quot;)
+        if (!migrationFile.exists()) {
+            error(&quot;Migration file not found: ${migrationFile.absolutePath}&quot;)
+        }
+        return migrationFile.readText()
+    }
+
+    @Test
+    fun testMyDataMigration() = runTest(dispatcher) {
+        runMigrationTest(
+            schemaVersion = MIGRATION_NAME,
+            setupOldSchema = { driver -&gt;
+                // Insert test data into old schema
+                driver.executeInsert(&quot;&quot;&quot;
+                    INSERT INTO OldTable (id, value)
+                    VALUES ('$MESSAGE_ID', 'test-value')
+                &quot;&quot;&quot;)
+            },
+            migrationSql = { getMigration121Sql() },
+            verifyNewSchema = { driver -&gt;
+                // Verify the migrated data
+                val count = driver.countRows(&quot;NewTable&quot;)
+                assertEquals(1, count)
+
+                var migratedValue: String? = null
+                driver.executeQuery(null, &quot;&quot;&quot;
+                    SELECT value FROM NewTable WHERE id = '$MESSAGE_ID'
+                &quot;&quot;&quot;.trimIndent(), { cursor -&gt;
+                    if (cursor.next().value) {
+                        migratedValue = cursor.getString(0)
+                    }
+                    QueryResult.Unit
+                }, 0)
+
+                assertEquals(&quot;test-value&quot;, migratedValue)
+
+                // Verify old table was dropped
+                assertTableDoesNotExist(driver, &quot;OldTable&quot;)
+            }
+        )
+    }
+}
+</code></pre>
+<p><strong>Step 3</strong>: Run the test</p>
+<pre><code class="language-bash">./gradlew :persistence:jvmTest --tests &quot;*Migration121Test&quot;
+</code></pre>
+<h3>Complete Example: Migration 120 - System Message Consolidation</h3>
+<p>Migration 120 consolidated 10 separate system message content tables into a single <code>MessageSystemContent</code> table. The test suite demonstrates comprehensive coverage with the following test types:</p>
+<h4>Basic Migration Tests (11 tests)</h4>
+<p>Each old table gets its own test to verify correct migration:</p>
+<pre><code class="language-kotlin">@Test
+fun testMemberChangeContentMigration() = runTest(dispatcher) {
+    runMigrationTest(
+        schemaVersion = 120,
+        setupOldSchema = { driver -&gt;
+            driver.executeInsert(&quot;&quot;&quot;
+                INSERT INTO MessageMemberChangeContent
+                (message_id, conversation_id, member_change_list, member_change_type)
+                VALUES ('$MESSAGE_ID', '$CONVERSATION_ID', '[&quot;user1&quot;, &quot;user2&quot;]', 'ADDED')
+            &quot;&quot;&quot;)
+        },
+        migrationSql = { getMigration120Sql() },
+        verifyNewSchema = { driver -&gt;
+            val count = driver.countRows(&quot;MessageSystemContent&quot;)
+            assertEquals(1, count)
+
+            var contentType: String? = null
+            var list1: String? = null
+            var enum1: String? = null
+
+            driver.executeQuery(null, &quot;&quot;&quot;
+                SELECT content_type, list_1, enum_1
+                FROM MessageSystemContent
+                WHERE message_id = '$MESSAGE_ID'
+            &quot;&quot;&quot;.trimIndent(), { cursor -&gt;
+                if (cursor.next().value) {
+                    contentType = cursor.getString(0)
+                    list1 = cursor.getString(1)
+                    enum1 = cursor.getString(2)
+                }
+                QueryResult.Unit
+            }, 0)
+
+            assertEquals(&quot;MEMBER_CHANGE&quot;, contentType)
+            assertEquals(&quot;&quot;&quot;[&quot;user1&quot;, &quot;user2&quot;]&quot;&quot;&quot;, list1)
+            assertEquals(&quot;ADDED&quot;, enum1)
+
+            assertTableDoesNotExist(driver, &quot;MessageMemberChangeContent&quot;)
+        }
+    )
+}
+</code></pre>
+<p>Similar tests cover:</p>
+<ul>
+<li><code>testFailedToDecryptContentMigration</code> - Tests BLOB and error code migration</li>
+<li><code>testConversationRenamedContentMigration</code> - Tests text field migration</li>
+<li><code>testReceiptModeContentMigration</code> - Tests boolean field migration from two separate tables</li>
+<li><code>testTimerChangedContentMigration</code> - Tests integer field migration</li>
+<li><code>testFederationTerminatedContentMigration</code> - Tests list and enum migration</li>
+<li><code>testProtocolChangedContentMigration</code> - Tests enum-only migration</li>
+<li><code>testLegalHoldContentMigration</code> - Tests complex list with enums</li>
+<li><code>testAppsEnabledChangedContentMigration</code> - Tests boolean field migration</li>
+<li><code>testMultipleSystemMessagesMigration</code> - Tests migrating all types together</li>
+<li><code>testIndexCreation</code> - Verifies indexes are created correctly</li>
+</ul>
+<h4>Data Integrity Tests (6 tests)</h4>
+<p>Verify ALL fields are correctly migrated, including NULL values for unused fields:</p>
+<pre><code class="language-kotlin">@Test
+fun testMemberChangeDataIntegrity_AllFieldsPreserved() = runTest(dispatcher) {
+    runMigrationTest(
+        schemaVersion = 120,
+        setupOldSchema = { driver -&gt;
+            driver.executeInsert(&quot;&quot;&quot;
+                INSERT INTO MessageMemberChangeContent
+                (message_id, conversation_id, member_change_list, member_change_type)
+                VALUES ('$MESSAGE_ID', '$CONVERSATION_ID',
+                        '[&quot;user1&quot;, &quot;user2&quot;]', 'FEDERATION_REMOVED')
+            &quot;&quot;&quot;)
+        },
+        migrationSql = { getMigration120Sql() },
+        verifyNewSchema = { driver -&gt;
+            var messageId: String? = null
+            var conversationId: String? = null
+            var contentType: String? = null
+            var text1: String? = null
+            var integer1: Long? = null
+            var boolean1: Long? = null
+            var list1: String? = null
+            var enum1: String? = null
+            var blob1: ByteArray? = null
+
+            driver.executeQuery(null, &quot;&quot;&quot;
+                SELECT message_id, conversation_id, content_type,
+                       text_1, integer_1, boolean_1, list_1, enum_1, blob_1
+                FROM MessageSystemContent
+                WHERE message_id = '$MESSAGE_ID'
+            &quot;&quot;&quot;.trimIndent(), { cursor -&gt;
+                if (cursor.next().value) {
+                    messageId = cursor.getString(0)
+                    conversationId = cursor.getString(1)
+                    contentType = cursor.getString(2)
+                    text1 = cursor.getString(3)
+                    integer1 = cursor.getLong(4)
+                    boolean1 = cursor.getLong(5)
+                    list1 = cursor.getString(6)
+                    enum1 = cursor.getString(7)
+                    blob1 = cursor.getBytes(8)
+                }
+                QueryResult.Unit
+            }, 0)
+
+            // Verify PKs
+            assertEquals(MESSAGE_ID, messageId)
+            assertEquals(CONVERSATION_ID, conversationId)
+
+            // Verify content type
+            assertEquals(&quot;MEMBER_CHANGE&quot;, contentType)
+
+            // Verify used fields
+            assertEquals(&quot;&quot;&quot;[&quot;user1&quot;, &quot;user2&quot;]&quot;&quot;&quot;, list1)
+            assertEquals(&quot;FEDERATION_REMOVED&quot;, enum1)
+
+            // Verify unused fields are NULL
+            assertNull(text1)
+            assertNull(integer1)
+            assertNull(boolean1)
+            assertNull(blob1)
+        }
+    )
+}
+</code></pre>
+<p>Similar comprehensive tests for:</p>
+<ul>
+<li><code>testFailedDecryptDataIntegrity_AllFieldsPreserved</code></li>
+<li><code>testConversationRenamedDataIntegrity_AllFieldsPreserved</code></li>
+<li><code>testAllReceiptModeTypesDataIntegrity</code></li>
+<li><code>testFederationTerminatedDataIntegrity_ComplexListPreserved</code></li>
+<li><code>testLegalHoldDataIntegrity_ComplexMemberList</code></li>
+<li><code>testAllSystemMessageTypesNoDataLoss</code> - Tests all 10 types together with full field verification</li>
+</ul>
+<p>Total: <strong>19+ test cases</strong> covering every migration scenario, edge case, and data integrity requirement.</p>
+<h3>Troubleshooting Common Issues</h3>
+<h4>Schema file not found</h4>
+<pre><code>Error: Schema file not found: /com/wire/kalium/persistence/schemas/119.db
+</code></pre>
+<p><strong>Solution</strong>: Make sure the schema file exists at:
+<code>persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/124.db</code></p>
+<p>Generate it with:</p>
+<pre><code class="language-bash">./gradlew :persistence:generateCommonMainUserDatabaseInterface
+cp persistence/src/commonMain/db_user/schemas/124.db \
+   persistence/src/commonTest/kotlin/com/wire/kalium/persistence/schemas/124.db
+</code></pre>
+<h4>Migration SQL fails</h4>
+<pre><code>Error: Failed to execute migration statement: ...
+</code></pre>
+<p><strong>Solution</strong>:</p>
+<ol>
+<li>Check that your migration SQL is valid SQLite</li>
+<li>Ensure the old tables exist in the schema file</li>
+<li>Verify foreign key constraints are satisfied</li>
+<li>Test each SQL statement individually</li>
+</ol>
+<h4>Table already exists</h4>
+<pre><code>Error: table MessageSystemContent already exists
+</code></pre>
+<p><strong>Solution</strong>: Make sure your migration SQL uses <code>CREATE TABLE IF NOT EXISTS</code> or the schema file is from before the migration. The schema file should be generated BEFORE you write the migration SQL.</p>
+<h4>BLOB data not migrating correctly</h4>
+<pre><code class="language-kotlin">// Wrong - string binding for BLOB
+driver.execute(null, &quot;INSERT INTO Table (data) VALUES (?)&quot;, 1) {
+    bindString(0, testData.toString()) // Wrong!
+}
+
+// Correct - bytes binding for BLOB
+driver.execute(null, &quot;INSERT INTO Table (data) VALUES (?)&quot;, 1) {
+    bindBytes(0, testData) // Correct!
+}
+</code></pre>
+<h4>Boolean values not working</h4>
+<p>SQLite doesn't have a native boolean type. Use INTEGER with 0/1:</p>
+<pre><code class="language-kotlin">// Insert
+driver.executeInsert(&quot;INSERT INTO Table (is_enabled) VALUES (1)&quot;)  // true
+
+// Query - returns Long, not Boolean
+val isEnabled: Long? = cursor.getLong(0)  // 0 or 1
+assertEquals(1L, isEnabled)  // true
+</code></pre>
+<h3>Future Improvements</h3>
+<p>Potential enhancements to the framework:</p>
+<ol>
+<li><strong>Automatic schema file management</strong>: Git hooks or Gradle tasks to automatically copy schema files</li>
+<li><strong>Multi-platform support</strong>: Extend tests to run on Android and iOS targets</li>
+<li><strong>Performance testing</strong>: Measure migration execution time with large datasets</li>
+<li><strong>Data generation helpers</strong>: Factory methods for creating realistic test data</li>
+<li><strong>Migration comparison</strong>: Tools to diff schemas before/after migration</li>
+<li><strong>Visual regression</strong>: Generate schema diagrams before/after migration for documentation</li>
+</ol>
+<h3>Related Files</h3>
+<ul>
+<li><strong>Example Test</strong>: <code>persistence/src/jvmTest/kotlin/com/wire/kalium/persistence/dao/migration/Migration120Test.kt</code> - Reference implementation with 19+ test cases</li>
+<li><strong>Base Class</strong>: <code>persistence/src/jvmTest/kotlin/com/wire/kalium/persistence/dao/migration/SchemaMigrationTest.kt</code> - Framework implementation</li>
+<li><strong>Related ADR</strong>: ADR 0002 - Consolidate System Message Content Tables</li>
+<li><strong>Migration File</strong>: <code>persistence/src/commonMain/db_user/migrations/124.sqm</code> - Actual migration SQL</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse4">4. Module Boundary Restructuring</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse4" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>4. Module Boundary Restructuring</h1>
+<p>Date: 2025-11-27</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The Kalium codebase had grown organically with modules at the root level (e.g., <code>:common</code>, <code>:data</code>, <code>:persistence</code>, <code>:network</code>, <code>:backup</code>, <code>:calling</code>, <code>:cells</code>). This flat structure made it difficult to understand module relationships, enforce architectural boundaries, and maintain clear separation of concerns. As the codebase scaled, we needed a more organized module hierarchy that would:</p>
+<ul>
+<li>Clearly define architectural layers and their responsibilities</li>
+<li>Make module dependencies more explicit and easier to reason about</li>
+<li>Improve discoverability by grouping related modules together</li>
+<li>Enforce better separation between core infrastructure, data access, domain logic, and testing utilities</li>
+</ul>
+<h2>Decision</h2>
+<p>We reorganized modules into a hierarchical structure with clear architectural boundaries:</p>
+<p><strong>Core Layer</strong> (<code>:core:*</code>) - Foundation modules:</p>
+<ul>
+<li><code>:core:common</code> (was <code>:common</code>)</li>
+<li><code>:core:data</code> (was <code>:data</code>)</li>
+<li><code>:core:cryptography</code> (was <code>:cryptography</code>)</li>
+<li><code>:core:logger</code> (was <code>:logger</code>)</li>
+<li><code>:core:util</code> (was <code>:util</code>)</li>
+</ul>
+<p><strong>Data Layer</strong> (<code>:data:*</code>) - Data access and infrastructure:</p>
+<ul>
+<li><code>:data:network</code> (was <code>:network</code>)</li>
+<li><code>:data:network-model</code> (was <code>:network-model</code>)</li>
+<li><code>:data:network-util</code> (was <code>:network-util</code>)</li>
+<li><code>:data:link-preview-fetch</code> (isolated transport for untrusted link preview URLs)</li>
+<li><code>:data:persistence</code> (was <code>:persistence</code>)</li>
+<li><code>:data:persistence-test</code> (was <code>:persistence-test</code>)</li>
+<li><code>:data:protobuf</code> (was <code>:protobuf</code>)</li>
+<li><code>:data:data-mappers</code> (new module for transformations)</li>
+</ul>
+<p><strong>Domain Layer</strong> (<code>:domain:*</code>) - Business logic boundaries:</p>
+<ul>
+<li><code>:domain:backup</code> (was <code>:backup</code>)</li>
+<li><code>:domain:calling</code> (was <code>:calling</code>)</li>
+<li><code>:domain:cells</code> (was <code>:cells</code>)</li>
+<li><code>:domain:conversation-history</code> (new)</li>
+<li><code>:domain:messaging:sending</code> (new, extracted from logic)</li>
+<li><code>:domain:messaging:receiving</code> (new, extracted from logic)</li>
+</ul>
+<p><strong>Test Layer</strong> (<code>:test:*</code>) - Testing utilities:</p>
+<ul>
+<li><code>:test:mocks</code> (was <code>:mocks</code>)</li>
+<li><code>:test:data-mocks</code> (new)</li>
+<li><code>:test:benchmarks</code> (was <code>:benchmarks</code>)</li>
+<li><code>:test:tango-tests</code> (was <code>:tango-tests</code>)</li>
+</ul>
+<p><strong>Sample/Tools Layer</strong> (<code>:sample:*</code>, <code>:tools:*</code>):</p>
+<ul>
+<li><code>:sample:cli</code> (was <code>:cli</code>)</li>
+<li><code>:sample:samples</code> (was <code>:samples</code>)</li>
+<li><code>:tools:testservice</code> (was <code>:testservice</code>)</li>
+<li><code>:tools:monkeys</code> (was <code>:monkeys</code>)</li>
+<li><code>:tools:backup-verification</code> (new)</li>
+<li><code>:tools:protobuf-codegen</code> (was <code>:protobuf-codegen</code>)</li>
+</ul>
+<p>All module references were updated throughout the codebase including build files, CI workflows, documentation, and the dependency graph visualization.</p>
+<h2>Consequences</h2>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li><strong>Clearer Architecture</strong>: The layer-based structure makes the architecture immediately visible from the project structure</li>
+<li><strong>Better Discoverability</strong>: Developers can quickly locate modules by their architectural purpose</li>
+<li><strong>Enforced Boundaries</strong>: The naming scheme makes it obvious when a module is reaching across layers inappropriately</li>
+<li><strong>Improved Documentation</strong>: Module paths now self-document their architectural role (e.g., <code>:data:network</code> vs just <code>:network</code>)</li>
+<li><strong>Scalability</strong>: New modules can be added to appropriate layers without cluttering the root</li>
+<li><strong>Easier Onboarding</strong>: New team members can understand the system organization more quickly</li>
+</ul>
+<p><strong>Trade-offs:</strong></p>
+<ul>
+<li><strong>Migration Effort</strong>: All module references needed updating across build files, CI workflows, and documentation</li>
+<li><strong>Longer Module Paths</strong>: Module references are now more verbose (e.g., <code>projects.core.common</code> instead of <code>projects.common</code>)</li>
+<li><strong>Breaking Change</strong>: External consumers referencing modules directly will need to update their references</li>
+</ul>
+<p><strong>Technical Changes:</strong></p>
+<ul>
+<li>Updated all <code>implementation(projects.*)</code> references in build files</li>
+<li>Updated CI workflow gradle task paths (e.g., <code>:cli:assemble</code> → <code>:sample:cli:assemble</code>)</li>
+<li>Updated module graph configuration to show full paths and nest by module type</li>
+<li>Updated detekt baseline and project structure documentation</li>
+<li>Added README files to layer directories explaining their purpose and guidelines</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse5">5. Lightweight COUNT for Faster Conversation List Loading</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse5" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>5. Lightweight COUNT for Faster Conversation List Loading</h1>
+<p>Date: 2025-12-03</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>On Android clients with a large number of conversations and heavy message history, the conversation
+list was slow to load.<br />
+Profiling showed a significant delay during the COUNT phase executed before the Paging source loads
+items.</p>
+<p>The existing COUNT query used the <code>ConversationDetails</code> view, which performs many joins, user
+metadata checks, visibility rules, and sorting-related logic.<br />
+This resulted in:</p>
+<ul>
+<li>creation of temp B-trees</li>
+<li>expensive scans over large joined structures</li>
+<li>noticeable TTI spikes on older devices and devices with large databases</li>
+</ul>
+<p>Most of this logic is needed for the conversation list itself, but <strong>not</strong> for the COUNT used by the
+Paging library. Paging only requires an <strong>upper bound</strong>, not the exact filtered set.</p>
+<h2>Decision</h2>
+<p>Use a <strong>lightweight COUNT</strong> that operates directly on the <code>Conversation</code> table, but only when:</p>
+<ul>
+<li><code>searchQuery</code> is empty (no text search filtering required)</li>
+<li>no metadata-dependent visibility logic is needed for COUNT</li>
+</ul>
+<p>The new <code>countConversations</code> query is equivalent to the core filters used by the real paging SELECT
+and matches:</p>
+<ul>
+<li>exclude conversations of type SELF</li>
+<li>apply conversationFilter (ALL, GROUPS, ONE_ON_ONE, CHANNELS)</li>
+<li>apply <code>archived</code></li>
+<li>apply <code>deleted_locally</code></li>
+<li>apply protocol and MLS state (strict MLS, ESTABLISHED, PENDING_AFTER_RESET)</li>
+</ul>
+<p>However, it intentionally does not perform the additional visibility logic from
+<code>ConversationDetails</code>, such as:</p>
+<ul>
+<li>1:1 metadata checks (missing name, missing otherUserId)</li>
+<li>userDeleted or defederated logic</li>
+<li>CONNECTION_PENDING visibility rules</li>
+<li>isActive calculation from Member/User tables</li>
+<li>interactionEnabled filtering</li>
+<li>favorites and folder membership filtering</li>
+</ul>
+<p>These rules remain enforced by the actual SELECT used for loading pages.</p>
+<p>As a result, the lightweight COUNT may return a superset of rows, but this is acceptable because the
+Paging source uses the full SELECT query for real data.<br />
+The COUNT only provides a high-level upper bound.</p>
+<h2>Consequences</h2>
+<h3>Benefits</h3>
+<ul>
+<li>Significant reduction of TTI spikes on conversation list screen</li>
+<li>COUNT no longer triggers expensive joins or temporary B-trees</li>
+<li>More stable performance on large accounts and older hardware</li>
+<li>No functional changes to conversation visibility or ordering</li>
+<li>Paging logic remains correct because only the real SELECT determines item membership</li>
+</ul>
+<h3>Trade-offs</h3>
+<ul>
+<li>COUNT may return a slightly higher number than the actual number of displayed conversations</li>
+<li>Search queries still use the full COUNT because search relies on fields only available in the
+ConversationDetails view</li>
+</ul>
+<h3>Technical Notes</h3>
+<p>Below is the lightweight COUNT query introduced:</p>
+<pre><code>SELECT COUNT(*)
+FROM Conversation
+WHERE
+    type IS NOT 'SELF'
+    AND CASE
+        WHEN :conversationFilter = 'ALL' THEN 1 = 1
+        WHEN :conversationFilter = 'GROUPS' THEN (type = 'GROUP' AND is_channel = 0)
+        WHEN :conversationFilter = 'ONE_ON_ONE' THEN type = 'ONE_ON_ONE'
+        WHEN :conversationFilter = 'CHANNELS' THEN (type = 'GROUP' AND is_channel = 1)
+        ELSE 1 = 0
+    END
+    AND archived = :fromArchive
+    AND deleted_locally = 0
+    AND (
+        protocol IN ('PROTEUS','MIXED')
+        OR (
+            protocol = 'MLS'
+            AND (
+                :strict_mls = 0
+                OR mls_group_state IN ('ESTABLISHED','PENDING_AFTER_RESET')
+            )
+        )
+    );
+</code></pre>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse6">6. Explicit API Mode Migration for Logic Module</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse6" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>6. Explicit API Mode Migration for Logic Module</h1>
+<p>Date: 2025-12-23</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The Kalium logic module serves as the main SDK entry point that client applications interact with. Without explicit visibility modifiers, it was difficult to distinguish between public API surface (intended for consumers) and internal implementation details. This led to several issues:</p>
+<ol>
+<li><strong>Accidental API Exposure</strong>: Internal implementation classes and functions were inadvertently exposed to consumers, creating unintended API contracts</li>
+<li><strong>API Maintenance Burden</strong>: Changes to internal implementations could break consumers who were using APIs that were never intended to be public</li>
+<li><strong>Unclear API Boundaries</strong>: Developers couldn't easily distinguish between stable public APIs and internal utilities</li>
+<li><strong>cryptoTransactionProvider Leakage</strong>: Critical internal components like <code>CryptoTransactionProvider</code> were being directly accessed by sample applications, bypassing proper API abstractions</li>
+</ol>
+<p>Kotlin's <code>explicitApi()</code> mode enforces that all public declarations have explicit visibility modifiers and return types, forcing intentional decisions about API surface.</p>
+<h2>Decision</h2>
+<p>We enabled <code>explicitApi()</code> mode for the <code>:logic</code> module and adopted an <strong>internal-first migration strategy</strong>:</p>
+<ol>
+<li><strong>Mark Everything as Internal</strong>: Used automated scripts to add <code>internal</code> visibility modifiers to all declarations lacking explicit visibility (~3,449 declarations)</li>
+<li><strong>Fix Interface Members</strong>: Removed incorrectly added <code>internal</code> modifiers from interface members (1,278 instances), as they inherit visibility from the interface</li>
+<li><strong>Selective Public Exposure</strong>: Only made APIs <code>public</code> when consumer modules failed to compile, ensuring minimal API surface</li>
+<li><strong>Create Public Wrappers</strong>: For internal components that needed controlled access (like <code>cryptoTransactionProvider</code>), created public wrapper methods in appropriate scopes (e.g., <code>DebugScope.refillKeyPackages()</code>, <code>DebugScope.generateEvents()</code>)</li>
+</ol>
+<h3>Implementation Details</h3>
+<ul>
+<li><p>Created Python scripts for automated migration to handle:</p>
+<ul>
+<li>Adding <code>internal</code> modifiers while skipping <code>override</code> functions</li>
+<li>Removing invalid <code>internal</code> from interface members</li>
+<li>Preserving proper indentation and code structure</li>
+</ul>
+</li>
+<li><p>Used <code>@InternalKaliumApi</code> opt-in annotation for:</p>
+<ul>
+<li>Test code accessing internal APIs within the same module</li>
+<li>Debug utilities that need controlled internal access</li>
+<li>Explicitly marking intentionally exposed internal APIs</li>
+</ul>
+</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li><strong>Minimal Public API</strong>: Only APIs that are actually used by consumers are public</li>
+<li><strong>Clear API Boundaries</strong>: Developers can immediately distinguish public SDK APIs from internal implementation details</li>
+<li><strong>Prevented Leakage</strong>: Critical internal components like <code>CryptoTransactionProvider</code> are now properly encapsulated behind public wrappers</li>
+<li><strong>Better Encapsulation</strong>: Internal implementations can be refactored without breaking consumers</li>
+<li><strong>Improved Documentation</strong>: The public API surface is now clearly defined and easier to document</li>
+<li><strong>Compiler-Enforced Contracts</strong>: Future additions must explicitly declare visibility, preventing accidental API exposure</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li><strong>Verbose Code</strong>: All declarations now require explicit visibility modifiers</li>
+</ul>
+<h3>Migration Notes</h3>
+<p>For consumers experiencing compilation errors:</p>
+<ol>
+<li>Check if the API should be public (common use case) - submit an issue/PR to expose it</li>
+<li>For sample/test code, use <code>@OptIn(InternalKaliumApi::class)</code> if the internal API is intentionally marked with <code>@InternalKaliumApi</code></li>
+</ol>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse7">7. Swift-Friendly Result Types for Public APIs</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse7" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>7. Swift-Friendly Result Types for Public APIs</h1>
+<p>Date: 2026-01-16</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Kalium's public APIs extensively used <code>Either&lt;CoreFailure, Unit&gt;</code> for error handling. This created
+poor Swift interop:</p>
+<ul>
+<li>Generic <code>Either</code> types translate poorly to Swift/OjbC, resulting in complex, unidiomatic APIs</li>
+<li>Swift developers couldn't easily pattern match or understand error cases</li>
+</ul>
+<h2>Decision</h2>
+<p>Replace <code>Either&lt;CoreFailure, Unit&gt;</code> with <strong>non-generic, action-specific sealed classes</strong> for public
+APIs:</p>
+<pre><code class="language-kotlin">public sealed class MessageOperationResult {
+    public data object Success : MessageOperationResult()
+    public data class Failure(val error: CoreFailure) : MessageOperationResult()
+
+    @OptIn(ExperimentalObjCRefinement::class)
+    @HiddenFromObjC
+    @Suppress(&quot;konsist.kaliumLogicModuleShouldNotExposeEitherTypesInPublicAPI&quot;)
+    public fun toEither(): Either&lt;CoreFailure, Unit&gt; = ...
+}
+</code></pre>
+<p><strong>Key principles:</strong></p>
+<ul>
+<li>No generics (concrete types per domain)</li>
+<li>Action-specific naming (<code>MessageOperationResult</code>, <code>FetchConversationResult</code>)</li>
+<li>Hidden <code>toEither()</code> bridge function for internal Kotlin code, for backward compatibility with
+Android and internals. Specifically for MessageOperationResult, covering most of our Message
+sending APIs.</li>
+<li>Use <code>@HiddenFromObjC</code> to avoid exposing the bridge function to Objective-C/Swift consumers.</li>
+</ul>
+<h2>Consequences</h2>
+<p><strong>Easier:</strong></p>
+<ul>
+<li>Idiomatic Swift API with clean enum pattern matching</li>
+<li>Better type safety and discoverability for Swift consumers</li>
+<li>Gradual migration without breaking internal code</li>
+</ul>
+<p><strong>More difficult:</strong></p>
+<ul>
+<li>More boilerplate (one result type per domain vs single generic)</li>
+<li>Need <code>.toEither()</code> bridge calls in internal code, use as needed.</li>
+<li>More types to maintain</li>
+</ul>
+<p><strong>Future pattern:</strong></p>
+<ul>
+<li>Create specific result types (avoid generics)</li>
+<li>Use action-specific names</li>
+<li>Case by case, include hidden <code>toEither()</code> for backward compatibility</li>
+<li>Annotate with <code>@HiddenFromObjC</code> to avoid exposing to Swift/ObjC</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse8">8. androidx.benchmark for on-device DAO benchmarks</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse8" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>8. androidx.benchmark for on-device DAO benchmarks</h1>
+<p>Date: 2026-04-23</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Kalium currently has two complementary benchmark surfaces for the persistence layer and they leave
+a gap that matters in practice:</p>
+<ol>
+<li><p><code>:test:benchmarks</code> — JMH-based JVM benchmarks. These run on the JVM with
+<code>userDatabaseBuilder(..., passphrase = null, ...)</code>, i.e. plain SQLite. They give us a JVM baseline but they do not exercise the SQLCipher code path
+that production Android clients actually hit.</p>
+</li>
+<li><p>An <code>@Ignore</code>d message DAO benchmark test in <code>:data:persistence</code> <code>commonTest</code>. On Android it does
+go through the encrypted path (<code>BaseDatabaseTest.encryptedDBSecret</code> → <code>SupportOpenHelperFactory</code>
+→ libsqlcipher), but it measures with <code>measureTime { ... }</code> and lives alongside correctness
+tests. There is no warmup, no iteration control, no output stability check, and no JSON report.
+It is effectively a developer-only affordance you have to un-ignore by hand.</p>
+</li>
+</ol>
+<p>The question we cannot answer today is: <em>what is the real cost of message insert/select on a device
+with production-equivalent encryption enabled?</em> We have a regression-prone piece of code
+(<code>MessageDAO</code> on SQLCipher) and no repeatable measurement for it.</p>
+<h2>Decision</h2>
+<p>Introduce <code>androidx.benchmark</code> (microbenchmark, JUnit4 variant) as the measurement framework for
+on-device DAO benchmarks, and add a dedicated module <code>:test:android-benchmarks</code> to host those
+benchmarks. Message scenarios run in both runners from the same fixtures, so we have a direct
+JVM-plain vs Android-encrypted comparison.</p>
+<p>Key shape:</p>
+<ul>
+<li><p><strong>New module <code>:test:android-benchmarks</code></strong>, a plain <code>com.android.library</code> module (not KMP). Our
+existing <code>kalium.library</code> convention plugin is KMP-Android, which isn't a great fit for
+<code>androidx.benchmark</code> today; keeping this module classic keeps the benchmark plugin happy and
+confines the non-standard build settings.</p>
+</li>
+<li><p><strong>Release-only instrumented tests</strong>: <code>testBuildType = &quot;release&quot;</code>, <code>debuggable = false</code>,
+<code>minifyEnabled = false</code>. This is a hard requirement of <code>androidx.benchmark</code> — debuggable builds
+are refused (or produce meaningless numbers).</p>
+</li>
+<li><p><strong>Runner</strong>: <code>androidx.benchmark.junit4.AndroidBenchmarkRunner</code> (replaces the default
+<code>AndroidJUnitRunner</code> for this module only).</p>
+</li>
+<li><p><strong>Encryption path</strong>: benchmarks build the user DB via <code>userDatabaseBuilder</code> with a fixed raw
+<code>UserDBSecret</code>. libsqlcipher is loaded and <code>SupportOpenHelperFactory</code> drives the connection —
+this is the production path.</p>
+</li>
+<li><p><strong>Storage</strong>: the production database location from <code>PlatformDatabaseData(context)</code>.
+<code>BenchmarkDbRule</code> deletes it before each case and nukes it afterwards to keep runs clean.</p>
+</li>
+<li><p><strong>Scenarios</strong>: message insert, paging, mark-read, asset status and concurrent read/write, the
+conversation list, and message timelines. <a href="../../test/android-benchmarks/README.md">The module README</a>
+lists them. Message data comes from <code>test/benchmark-fixtures</code>, which both runners compile.</p>
+</li>
+<li><p><strong>Dependencies added</strong> (to <code>gradle/libs.versions.toml</code>):</p>
+<ul>
+<li>the <code>androidx-benchmark</code> version key, on the 1.5 line: 1.4.x targets the old AGP
+<code>TestedExtension</code> DSL and is incompatible with AGP 9.0</li>
+<li><code>androidx.benchmark:benchmark-junit4</code> library</li>
+<li><code>androidx.benchmark</code> Gradle plugin</li>
+<li><code>androidx.test.ext:junit</code> (adds <code>AndroidJUnit4</code> runner; not previously in the catalog)</li>
+</ul>
+</li>
+<li><p><strong>Run command</strong>:</p>
+<pre><code>./gradlew :test:android-benchmarks:connectedReleaseAndroidTest
+</code></pre>
+<p>Results land in <code>build/outputs/connected_android_test_additional_output/.../benchmarkData.json</code>.</p>
+</li>
+<li><p><strong>Out of scope for this ADR</strong>: CI integration, iOS/XCTest measurement, and folding into
+<code>:test:benchmarks</code> as a KMP target. Any of those come as separate ADRs
+once this module proves its worth.</p>
+</li>
+</ul>
+<p><strong>Module dependency direction:</strong> <code>:test:android-benchmarks</code> depends on <code>:data:persistence</code>. It is a
+leaf test module — nothing depends on it. It does not violate the existing layering rules.</p>
+<h2>Consequences</h2>
+<p><strong>Easier:</strong></p>
+<ul>
+<li>Repeatable on-device measurement of the real SQLCipher path for message insert/select, with
+proper warmup, iteration control, and JSON output.</li>
+<li>A direct JVM-plain (JMH) ↔ Android-encrypted (androidx.benchmark) comparison for the shared
+message scenarios, which previously required reading two different test files and squinting.</li>
+<li>A home for future on-device DAO benchmarks that doesn't pollute <code>:data:persistence</code>'s
+instrumented test run (which is meant for correctness and should stay debug-build).</li>
+</ul>
+<p><strong>More difficult:</strong></p>
+<ul>
+<li>Two benchmark frameworks in the repo (<code>org.jetbrains.kotlinx.benchmark</code> for JMH,
+<code>androidx.benchmark</code> for on-device). Developers need to know which one to use for which surface.
+Guidance: JVM-level → JMH; Android-device → androidx.benchmark.</li>
+<li>New module means new <code>build.gradle.kts</code> to maintain, and libsqlcipher/libsodium packaging rules
+have to be mirrored here.</li>
+<li>Requires a physical device or emulator with stable CPU governor to produce usable numbers; this
+is not something we'll run in default CI without more work.</li>
+<li>One more dependency to keep updated.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse9">9. Public API, ABI, and Changelog Governance</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse9" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>9. Public API, ABI, and Changelog Governance</h1>
+<p>Date: 2026-06-15</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Kalium is consumed as an SDK by external Android, JVM, iOS, and multiplatform clients. Those
+consumers need two guarantees when upgrading:</p>
+<ol>
+<li>Existing compiled applications should keep running when a release claims binary compatibility.</li>
+<li>Source-level API changes should be documented clearly enough that consumers know what changed,
+what they need to migrate, and whether the change is safe to adopt immediately.</li>
+</ol>
+<p>ADR 6 already introduced <code>explicitApi()</code> for <code>:logic</code> so public declarations are intentional.
+However, explicit API mode does not detect whether a public declaration changed in a binary
+incompatible way after it was published. A change can be source-compatible but still break already
+compiled Kotlin/JVM consumers, for example by changing a return type, changing constructor
+parameters on a public data class, or adding default parameters to a public function.</p>
+<p>Kalium also has a tag-triggered <code>generate-changelog.yml</code> workflow that generates release notes from
+commits. That is useful for release automation, but it does not force pull requests that change the
+consumer-facing API to include migration guidance. Release notes generated only from commit messages
+are not enough for SDK consumers.</p>
+<p>Kotlin Gradle Plugin 2.2.0 and newer includes built-in ABI validation through
+<code>kotlin { abiValidation() }</code>, with <code>checkKotlinAbi</code> and <code>updateKotlinAbi</code> Gradle tasks. Kalium is on
+Kotlin 2.3.0, so this can be adopted without adding the older
+<code>org.jetbrains.kotlinx.binary-compatibility-validator</code> plugin.</p>
+<h2>Decision</h2>
+<p>Adopt a public API and ABI governance workflow for published Kalium artifacts.</p>
+<h3>Compatibility Policy</h3>
+<p>Kalium will distinguish between:</p>
+<ul>
+<li><strong>Binary compatibility</strong>: already compiled consumers can replace the previous Kalium artifact with
+the new one without recompiling.</li>
+<li><strong>Source compatibility</strong>: consumers can recompile their source code against the new Kalium version
+without changing their code.</li>
+<li><strong>Behavioral compatibility</strong>: existing API keeps the same documented semantics, except for bug
+fixes or explicitly documented behavior changes.</li>
+</ul>
+<p>Stable public APIs should preserve binary and source compatibility within the supported release
+line. Breaking changes should go through a deprecation cycle where possible, and should be reserved
+for major releases or release lines that explicitly allow breaking changes.</p>
+<p>APIs annotated with Kalium opt-in markers such as <code>@InternalKaliumApi</code>, <code>@DebugKaliumApi</code>, and
+<code>@DelicateKaliumApi</code> have the stability guarantees described by those annotations and their KDoc.
+These annotations must be used deliberately, not as a way to avoid documenting consumer-impacting
+changes.</p>
+<h3>ABI Validation</h3>
+<p>Use Kotlin Gradle Plugin's built-in ABI validation instead of adding the standalone binary
+compatibility validator plugin.</p>
+<p>The initial rollout should cover the published artifact surface, starting with <code>:logic</code> because it
+is the main SDK entry point and already uses <code>explicitApi()</code>. Additional published modules should be
+added as their public surface is classified.</p>
+<p>Expected Gradle shape:</p>
+<pre><code class="language-kotlin">kotlin {
+    abiValidation {
+        enabled.set(true)
+        filters {
+            exclude {
+                annotatedWith.add(&quot;com.wire.kalium.util.InternalKaliumApi&quot;)
+                annotatedWith.add(&quot;com.wire.kalium.util.DebugKaliumApi&quot;)
+            }
+        }
+    }
+}
+</code></pre>
+<p>If the Kotlin Gradle Plugin version still requires the experimental opt-in for this DSL, the module
+build file should opt in to <code>org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation</code>.</p>
+<p>CI must run:</p>
+<pre><code class="language-bash">./gradlew checkKotlinAbi
+</code></pre>
+<p>For the initial <code>:logic</code>-only rollout, CI runs the scoped task:</p>
+<pre><code class="language-bash">./gradlew :logic:checkKotlinAbi
+</code></pre>
+<p>The unqualified root task should be used once additional KMP modules have been classified and
+their ABI tasks can run without compiling unsupported or unpublished targets.</p>
+<p>Developers must run this locally before finishing public API changes. If the ABI change is
+intentional and accepted, update the checked-in ABI dumps with:</p>
+<pre><code class="language-bash">./gradlew updateKotlinAbi
+</code></pre>
+<p>For the initial <code>:logic</code>-only rollout, update the checked-in ABI dumps with:</p>
+<pre><code class="language-bash">./gradlew :logic:updateKotlinAbi
+</code></pre>
+<p>ABI dump updates are reviewable API changes. Reviewers should treat them like source changes, not
+generated noise.</p>
+<h3>Changelog Enforcement</h3>
+<p>Any pull request that changes public API or ABI must include consumer-facing release notes.</p>
+<p>CI should enforce this by requiring one of the following when public ABI dumps change, or when the
+pull request is labelled as an API-impacting change:</p>
+<ul>
+<li>A changelog fragment was added or updated.</li>
+<li>The pull request has an explicit <code>no-changelog-needed</code> label with a reviewer-accepted reason.</li>
+<li>The pull request has an explicit <code>internal-only</code> label and the ABI/API gate confirms no published
+consumer surface changed.</li>
+</ul>
+<p>Direct edits to a single <code>CHANGELOG.md</code> on every pull request should be avoided because they cause
+frequent merge conflicts. Prefer a fragment-based workflow:</p>
+<pre><code class="language-text">changelog.d/
+  1234-added-backup-status-api.md
+  1235-deprecated-old-login-flow.md
+</code></pre>
+<p>Each fragment should be short and consumer-focused:</p>
+<pre><code class="language-markdown">### Added
+- Added `BackupStatus.InProgress` for observing backup progress.
+
+### Migration
+No action required unless consumers exhaustively match `BackupStatus`.
+
+### Compatibility
+ABI: additive.
+Source: additive.
+Behavior: no behavior change.
+</code></pre>
+<p>The release workflow should collect accepted fragments into release notes or <code>CHANGELOG.md</code>, then
+clear or archive consumed fragments. The existing tag-triggered generated changelog may still be
+used, but consumer-facing API notes must not depend only on generated commit summaries.</p>
+<h3>Pull Request Expectations</h3>
+<p>Pull requests that affect public APIs should include:</p>
+<ul>
+<li>The ABI dump diff, when applicable.</li>
+<li>A changelog fragment or accepted skip label.</li>
+<li>Migration guidance for deprecations, replacements, removals, and behavior changes.</li>
+<li>Tests for new or changed behavior.</li>
+<li>A note when an API is intentionally experimental, delicate, debug-only, or internal.</li>
+</ul>
+<p>Reviewers should block public API changes that:</p>
+<ul>
+<li>Break ABI unintentionally.</li>
+<li>Add public APIs without explicit stability classification.</li>
+<li>Remove or rename stable public APIs without deprecation or release-line approval.</li>
+<li>Add consumer-impacting behavior changes without release notes.</li>
+<li>Update ABI dumps without explaining why the change is acceptable.</li>
+</ul>
+<h2>Consequences</h2>
+<p><strong>Easier:</strong></p>
+<ul>
+<li>CI catches accidental public ABI changes before they reach a release.</li>
+<li>Reviewers can inspect API evolution through explicit ABI dump diffs.</li>
+<li>Consumers get release notes that explain how to migrate, not only what commits landed.</li>
+<li>The policy builds on existing Kalium practices: <code>explicitApi()</code>, opt-in API annotations, and
+generated release automation.</li>
+<li>No new Gradle dependency is needed because ABI validation is provided by Kotlin Gradle Plugin.</li>
+</ul>
+<p><strong>More difficult:</strong></p>
+<ul>
+<li>Public API changes require one more artifact to review: the ABI dump.</li>
+<li>Intentional API changes require changelog fragments, even when the code change is small.</li>
+<li>The team must maintain a clear list of published modules covered by ABI validation.</li>
+<li>Some KMP/host-target combinations may need careful ABI validation configuration so unsupported
+local targets do not create false confidence or false failures.</li>
+</ul>
+<p><strong>Future work:</strong></p>
+<ul>
+<li>Add the ABI validation Gradle configuration for <code>:logic</code>.</li>
+<li>Decide which additional published modules are part of the external API contract.</li>
+<li>Add a CI workflow that runs <code>checkKotlinAbi</code>.</li>
+<li>Add a PR changelog check that understands <code>changelog.d/</code>, <code>no-changelog-needed</code>, and
+<code>internal-only</code>.</li>
+<li>Update the release workflow to merge changelog fragments into the final GitHub release notes.</li>
+</ul>
+<p><strong>References:</strong></p>
+<ul>
+<li><a href="https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html">Kotlin backward compatibility guidelines</a></li>
+<li><a href="https://kotlinlang.org/docs/gradle-binary-compatibility-validation.html">Kotlin Gradle Plugin ABI validation</a></li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse10">10. Towncrier-Native Consumer Changelog Fragments</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse10" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>10. Towncrier-Native Consumer Changelog Fragments</h1>
+<p>Date: 2026-08-03</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>ADR 9 requires consumer-facing changelog fragments for public API, ABI, and behavior changes. Its
+example fragment format used one Markdown file with internal <code>### Added</code>, <code>### Migration</code>, and
+<code>### Compatibility</code> sections.</p>
+<p>That format was easy to author but required custom parsing during release. The first collector
+concatenated fragments directly, which produced duplicated section headings. It also rendered
+compatibility as a detached section, making it unclear which compatibility note belonged to which
+change.</p>
+<p>The existing release workflow must remain a two-step process:</p>
+<ol>
+<li>generate the Git changelog for the tag range</li>
+<li>prepend curated consumer-facing changelog notes</li>
+</ol>
+<h2>Decision</h2>
+<p>Use Towncrier to render consumer-facing changelog fragments, while keeping the generated Git
+changelog as the second part of the release body.</p>
+<p>Fragments will use native Towncrier filenames:</p>
+<pre><code class="language-text">changelog.d/1234-backup-status-api.added.md
+</code></pre>
+<p>Supported suffixes are:</p>
+<ul>
+<li><code>.added.md</code></li>
+<li><code>.changed.md</code></li>
+<li><code>.deprecated.md</code></li>
+<li><code>.removed.md</code></li>
+<li><code>.fixed.md</code></li>
+<li><code>.security.md</code></li>
+</ul>
+<p>Do not use separate <code>.compatibility.md</code> or <code>.migration.md</code> types. Compatibility and migration
+information belongs inline under the change it describes:</p>
+<pre><code class="language-markdown">Added `BackupStatus.InProgress` for observing backup progress.
+
+  - ABI: additive
+  - Source: additive
+  - Behavior: no behavior change unless consumers exhaustively match `BackupStatus`.
+  - Migration: no action required unless consumers exhaustively match `BackupStatus`.
+</code></pre>
+<p>The release wrapper should only select fragments for <code>BASE_REF...HEAD_REF</code>, run
+<code>towncrier build --draft --version &quot;$CURRENT_TAG&quot;</code> in a temporary directory, and prepend the output
+to the Git changelog. It should not parse changelog Markdown.</p>
+<p>Towncrier is pinned in <code>scripts/changelog-requirements.txt</code> so Renovate can manage updates through
+the <code>pip_requirements</code> manager.</p>
+<h2>Consequences</h2>
+<p><strong>Easier:</strong></p>
+<ul>
+<li>Release-note grouping is handled by Towncrier instead of custom Markdown parsing.</li>
+<li>Repeated section headings are eliminated.</li>
+<li>Compatibility impact stays attached to the relevant change.</li>
+<li>The release body remains compatible with the existing workflow: consumer notes first, Git
+changelog second.</li>
+<li>Renovate can update the Towncrier dependency from a standard requirements file.</li>
+</ul>
+<p><strong>More difficult:</strong></p>
+<ul>
+<li>A pull request may need more than one fragment file.</li>
+<li>Authors must use filename suffixes instead of internal <code>###</code> headings.</li>
+<li>Reviewers must check that ABI/source/behavior impact is included inline when relevant.</li>
+<li>Release CI now installs a small Python changelog toolchain.</li>
+</ul>
+<p>This ADR supersedes only the changelog fragment format shown in ADR 9. ADR 9's API, ABI, review,
+and changelog requirement policy remains in force.</p>
+<h2>References</h2>
+<ul>
+<li><a href="0009-public-api-abi-and-changelog-governance.md">ADR 9: Public API, ABI, and Changelog Governance</a></li>
+<li><a href="https://towncrier.readthedocs.io/">Towncrier documentation</a></li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse11">11. Account Runtime Ownership and Receiving Replay</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse11" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>11. Account Runtime Ownership and Receiving Replay</h1>
+<p>Date: 2026-09-22</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>On Apple platforms the app, the Notification Service Extension (NSE) and the share extension are
+separate processes that use the same account stores in the App Group: SQLite, CoreCrypto and the
+shared Keychain. Two processes must never use one account's native resources at the same time.</p>
+<p>The NSE runs for seconds under tight memory limits. It cannot log in, register a client or migrate
+stores, and it must leave the app's event queue in a state the app can continue from. SQL and
+CoreCrypto are separate stores, so a notification's effects cannot commit atomically across both.</p>
+<h2>Decision</h2>
+<h3>Account ownership</h3>
+<p>The Apple app and extensions share one exclusive per-account lease for the entire
+lifetime of account database, network and crypto resources. The lock is a
+persistent <code>flock</code> file outside the removable account directory, named using the
+versioned hash of the qualified account identity. Never unlink it during logout:
+other processes must keep locking the same inode. One blocked account must not
+prevent unrelated accounts from closing.</p>
+<p>An extension holding the lease can be suspended with its host, so the app's wait for
+it stays cancellable and gives up after 15 seconds with <code>AccountBusyException</code>; the
+app keeps what it shows and retries. The holder writes its process name, pid, time and
+whether it is an app extension into the lock file body. Locking never reads it; the
+app logs it when it gives up waiting, and extensions use it to decide how long to wait.</p>
+<p>iOS kills a suspended app that still holds a lock, so the app takes an account's lock
+only while it has execution time: in the foreground, or while an execution hold keeps
+that account (a call, a CallKit action, a background upload, initial sync or backup
+restore). Kalium enforces this where it takes the lock. The background release pauses
+every account no hold keeps and logs each account still locked with its hold reasons,
+or as unavailable when its release failed, so the host can end the app instead.</p>
+<p>The ownership primitive lives in <code>:domain:messaging:receiving</code>; the Swift facade lives
+in the iOS-only <code>:nse</code> module. There is no generic opener bundle or common runtime coordinator.</p>
+<h3>Preparation and lifetime</h3>
+<p>Readiness is durable account state. The app revokes it before registration,
+credential replacement, logout and session removal, and publishes it only after
+verified preparation: after registration and whenever its sync reaches live.
+Opening, resuming and releasing an account, or the app dying, leave it unchanged. A
+terminal account event found by the NSE writes a per-client invalidation marker that
+keeps readiness unreadable until a different client publishes it. The versioned
+readiness sidecar lets the NSE open a prepared account without opening or migrating
+a global database. The NSE refuses a changed client or MLS registration, an unusable
+cipher suite and incompatible stores, and uses the server configuration of the last
+preparation.</p>
+<p>Background release keeps the app session but first stops sync and closes its
+WebSocket, because legacy push skips clients the backend serves over WebSocket and
+an open socket would hide new events from the NSE. Events in the short window while
+the socket closes may still reach it instead of APNs. If the release still waits
+after 1 second, it fails the account's HTTP requests as offline, because iOS
+suspends the app about 4.8 seconds after it enters the background. A failed MLS
+commit request counts as rejected, so CoreCrypto drops the commit even if the backend
+accepted it; the client then lags the group until its next incoming message or send
+rejoins it, the same as when the process dies during that request.</p>
+<p>NSE opening retries a busy lease for up to 3 seconds, which covers the app's background
+handoff, and waits for another attempt of the same process to finish: that attempt presents
+only what it received. If the account stays busy, or readiness is missing or incompatible,
+or storage cannot be read, the NSE asks the host for a generic alert. It never logs in,
+registers a client or initializes missing stores; SQLite opens without creation or
+migration, and missing or invalid database keys never trigger generation. CoreCrypto's
+API still opens or creates/migrates its store, so readiness is a practical guard, not
+a stricter native contract.</p>
+<p>Cancellation drains resource users before network, crypto and SQLite close, and
+the lease is released only after successful cleanup. A failed or uncertain native
+close retains the runtime and lease until process exit; an extension in that state
+ends its process once it has delivered its result. The NSE's event-only AVS handle
+is retained for the process lifetime and owns no account resource or lease.</p>
+<h3>Queue and transactions</h3>
+<p>The app and NSE share <code>Events</code> in insertion order. Store each complete REST page and
+its fetch cursor in one SQLite transaction; only the last non-transient event advances
+the existing app cursor. No separate queue, REST ordering table or notification
+acknowledgement store is added.</p>
+<p>The app processes <code>Events</code> strictly in order with its standard batch processor: a
+failed batch keeps its native crypto changes and is retried without acknowledgement.
+The NSE may defer some message-only notifications and process later independent ones,
+so it can acknowledge rows out of order; see
+<a href="#conversation-isolation-and-deferral">conversation isolation and deferral</a>. Any other
+failure fails the attempt.</p>
+<p>For each notification, the NSE uses the app's Proteus-then-MLS nesting order:</p>
+<ol>
+<li>Decode payloads in backend order inside the owned native transactions.</li>
+<li>Apply required effects and pending delivery confirmations in one writer-bound
+SQLite transaction.</li>
+<li>Commit native crypto, then mark the existing event processed.</li>
+</ol>
+<p>Required failures throw out of the native callback; returning an error value would
+commit CoreCrypto. NSE attempts rethrow a callback error only after CoreCrypto
+confirms the abort.</p>
+<p>These are separate stores. SQL can commit before native crypto, and MLS can commit
+before Proteus. Retry decrypts again, reapplies required fields and uses canonical
+message IDs and native duplicate handling. Reset, recreate-after-wipe and deleted-peer
+guards remain where losing metadata or a native group would destroy replay inputs.
+The NSE rejoins an MLS group by external commit only when CoreCrypto lacks it or is
+behind the remote epoch, so every interruption around the rejoin replays without
+stored intents or receipts.</p>
+<p>Besides the call signal journal and the account invalidation marker, narrow durable
+records exist only where replay would otherwise lose inputs:</p>
+<ul>
+<li>Deleting an MLS conversation queues its group wipe in the same SQL transaction;
+the wipe is acknowledged after the native commit.</li>
+<li>A conversation clear stores the exact deleted message IDs, so replay never deletes
+later messages. These snapshots are not pruned.</li>
+</ul>
+<p>The NSE requires the prepared current schema version and never migrates SQLite.</p>
+<h3>Conversation isolation and deferral</h3>
+<p>Only the Apple NSE enables this scan. It walks every pending row in insertion order.
+A notification is isolatable when every payload is a Proteus or MLS new message in a
+known, non-self conversation. Its dependencies are those conversations, the Proteus
+sender sessions and the MLS groups.</p>
+<p>An isolatable notification is deferred when, before persistence, it fails with no
+network, a federation failure, a 5xx response, or MLS <code>WrongEpoch</code>,
+<code>UnmergedPendingGroup</code>, <code>CommitForMissingProposal</code>, <code>ConversationNotFound</code> or
+<code>OrphanWelcome</code>, and every payload it decoded before the failure can cross a gap.
+Otherwise the failure fails the attempt. On deferral the native transactions roll
+back, a 30-second retry hint is stored in Metadata (<code>nse-deferred-v1:&lt;eventId&gt;</code>,
+removed on acknowledgement) and the scan continues. Later notifications that share
+a dependency with a deferred one are skipped.</p>
+<p>After a deferral, a later notification can be processed only when every decoded
+payload can cross the gap: Text, Knock, Location, Asset, Composite, Poll, Multipart,
+Ignored and Unknown content, or Creation, System, Profiles, DecryptionFailure,
+Proposal and ClearProposalTimer payloads. Any other payload, or a non-isolatable
+notification, is an ordering barrier and stops the scan. Results stay <code>SUCCESS</code>.
+While the target is left pending and there is no other message alert to show, the
+result asks for a generic alert, except for <code>DEFERRED_MUTED_CONVERSATION</code>:</p>
+<ul>
+<li><code>DEFERRED_CONVERSATION</code>: the target was deferred or skipped.</li>
+<li><code>DEFERRED_MUTED_CONVERSATION</code>: the same, but every conversation of the target is
+muted or allows only mentions and replies.</li>
+<li><code>DEFERRED_ORDERING_BARRIER</code>: the scan stopped at a barrier, or the target was
+already processed while other rows remain pending.</li>
+<li><code>DEFERRED_PRESENTATION_POLICY</code>: the target was processed after a deferral. Alert
+fields are cleared, AVS is not evaluated and only <code>callSignalsPending</code> is set.</li>
+</ul>
+<h3>Bounded incremental sync</h3>
+<p>For every push the NSE runs the app's legacy catch-up protocol
+(<code>EventIngestion</code>) before processing, like the Android app's one-shot sync. It opens
+the WebSocket, stores the pending REST pages fetched once it is open, then closes
+and joins the socket at live, so the socket is never open while the NSE processes.
+Pages are fetched only after the socket opens, so no event falls between a page and
+the socket. Without a live socket nothing is paged; there is no REST-only receiving
+mode. Catch-up gets 60% of the attempt's budget; the scan then processes the stored
+queue to its end and stops before the next event at 85%. When catch-up cannot finish,
+or fails or stops processing before the target with nothing to show, the result asks
+the host for a generic alert: unseen events may remain.</p>
+<p>A client registered for consumable notifications catches up on its own session: each
+event is stored before it is acknowledged, and a missed-notification signal stops
+catch-up without acknowledging it, so the app's next connection recovers with slow
+sync. No Kalium caller registers this capability yet.</p>
+<h3>Proportionate replay guarantees</h3>
+<p>Required permission/member writes, sender authorization, crypto integrity and
+physical cleanup remain enforced. Exact access-change, promotion and connection-
+warning history is best effort: retry may add an extra system message. This does
+not justify blocking the entire notification and its tail. No prior-state journal
+or extra fetch is added solely to reproduce a first attempt's snapshot.</p>
+<p>Typing, remote mute and in-call reactions are transient app UI/call state; the owned
+NSE ignores them. Unknown event types, property keys/values and feature settings follow
+the app's no-op policy. Optional preview image downloads run within the owned attempt;
+their failure leaves text usable. No preview queue or detached worker is added.</p>
+<h3>App handoffs and presentation</h3>
+<p>Use existing durable app consumers: pending deliveries, proposal timers/native
+pending proposals, expiration metadata, asset/Cells records, client-change rows
+and configuration notification flags. The NSE sends no optional proposal commit,
+starts no expiration timer and creates no replacement consumer.</p>
+<p>When the app must run the effect itself, the NSE stops, returns <code>SUCCESS</code> with
+<code>appWorkPending</code> and leaves the event and later queue in <code>Events</code> for the app's
+incremental sync. The <a href="../../nse/README.md#what-the-nse-receives">NSE README</a> lists the
+cases. <code>ACCOUNT_INVALIDATION</code> is checked before any row is processed: the NSE writes
+the invalidation marker and revokes readiness without deleting stores, and the app
+logs out instead of processing the queue. Work that stops every later attempt at the
+same event, such as legal hold, makes a push whose event waits behind it ask for a
+generic alert.</p>
+<p>Presentation is selected from final canonical state. Actions/system messages alone
+are silent. Read/mute/archive/availability, verification, expiration and host privacy
+settings determine alert/body eligibility.</p>
+<p>An attempt can process messages whose own pushes never present them: an earlier push
+found the account busy or ran out of time, APNs kept only the latest push, or pushes
+arrived out of order. Like the Android app, the NSE selects these from existing unread
+state rather than its own record: unread messages newer than their conversation's
+<code>last_notified_date</code>, rechecked with the receiving eligibility rules. Only an attempt
+that processed every event through its target, without deferral or app handoff,
+claims them, at most ten at a time; messages older than six hours are marked without
+an alert. A claim advances the conversation's date and records the alerts as pending.
+They are posted through the host before the account is released and stay pending
+until the host accepts them, so a later owner presents what an interrupted one did not.
+While it runs, the app marks each conversation notified through the newest message it
+presented, as the Android app does.</p>
+<h3>Incoming calls</h3>
+<p>The NSE collects committed calling signals through the target, evaluates one AVS
+event-only batch after sync and returns its callbacks for the host to report to
+CallKit. Committed signals are retained in the account's call signal journal for
+replay through the full app engine, which owns ringing and termination. They are
+kept for three minutes, because a new full engine ignores anything older: AVS drops
+conference starts older than 120 s and only reports a 1:1 start older than 60 s as
+missed. When the full engine closes a call that does not continue for others, the
+signals it handled in that conversation before the close callback are dropped, so a
+restart cannot replay an ended call. Besides storing committed signals, the NSE writes
+only a once-per-signal missed-call claim. Exactly-once reporting is not claimed.</p>
+<h2>Consequences</h2>
+<p>The NSE receives a bounded, known set of event families; the
+<a href="../../nse/README.md#what-the-nse-receives">NSE README</a> lists them with the
+dependencies that keep the rest pending. Destructive MLS replay cannot be enabled by
+discarding its required effects.</p>
+<p>Known gaps follow from the decisions above:</p>
+<ul>
+<li>The backend sends no push for events it delivers over the open socket. A frame
+the socket delivered but had not stored when it closed is not alerted; the next
+sync's paging stores it. A REST sweep after closing would close the gap; it is left
+out to match Android until the gap shows up in practice.</li>
+<li>An external commit can succeed remotely before local failure. Establishment commits
+other than rejoining a group need the returned events or welcome for replay, and
+legacy teammate creation needs an idempotent backend operation or authenticated
+reconciliation.</li>
+<li>The NSE uses the server configuration, including the API version, of the app's last
+preparation. A version the app negotiates later reaches it when the app's sync is next
+live.</li>
+<li>CoreCrypto reports malformed MLS input and provider/store failures as the same
+<code>Other</code> error. Like the app, the NSE stores a failed-message row for either.</li>
+<li>Saving a CRL does not replace earlier in-memory sources or clear native
+certificate-status caches. An already-used environment can keep a VALID status; a
+fresh environment reads the saved revocation.</li>
+<li>Simulator tests do not cover APNs delivery, the real extension lifecycle, shared
+protected Keychain access or signed-device budgets.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse12">12. Sending From Apple Extensions</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse12" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>12. Sending From Apple Extensions</h1>
+<p>Date: 2026-10-13</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The iOS share extension must send a message to a conversation the user picks; later, notification
+actions may send replies, read receipts and delivery receipts. Sending requires a live account: Proteus
+needs current recipient clients and sessions, and MLS needs the current epoch, otherwise the backend
+rejects the message (Proteus 412, MLS 409 stale message).</p>
+<p><a href="0011-nse-account-runtime-ownership.md">ADR 11</a> gives extensions an exclusive per-account lease and a
+slim runtime without CoreLogic, and the NSE can catch up to live over the WebSocket (bounded
+incremental sync). Message sending, however, lived in <code>:logic</code>, coupled to its repositories and
+<code>SyncManager</code>.</p>
+<p>An extension cannot launch its containing app, has no reliable background time after it is dismissed,
+and runs under tight memory limits. The backend sends no push for events it delivers over an open
+legacy WebSocket.</p>
+<h2>Decision</h2>
+<p>Extensions send through a slim sender in <code>:domain:messaging:sending</code>, below <code>:logic</code>, composed from
+the same implementation the app uses. <code>:logic</code> keeps its public use cases and adapts its repositories
+to the sender's narrow ports; extensions adapt the slim runtime's DAOs and APIs. There is one sending
+implementation, and no CoreLogic in extensions.</p>
+<p>While an extension sends, it keeps the account live: it holds the lease, keeps the WebSocket open,
+and ingests and processes incoming events, so MLS commits and client changes arrive during the send.
+Because the backend sends no push for events delivered over that socket, the extension owns their
+presentation: processed messages owe alerts (ADR 11), and the extension posts them before it releases
+the account. Before the hold ends it closes and joins the socket.</p>
+<p>As the app's sender waits for live, an extension sends only once the socket is live. Pages are fetched
+only after the socket opens, so no event falls between a page and the socket. When the socket does not
+reach live within its budget, the extension does not send and stores no message. Like the Android
+app's one-shot sync, nothing is paged after the socket closes: a frame it delivered but had not stored
+got no push and is not alerted until the next sync stores it (ADR 11).</p>
+<p>The sender never weakens a consent or verification rule to finish in an extension. When sending would
+need app-only work (a legal-hold change that requires consent, an unacknowledged verification change, an
+MLS group the client must join or reset, pending proposals that need a commit, a stale epoch, a slow
+sync), the extension keeps the message as failed and asks the user to open Wire.</p>
+<p>The extension processes stored events before it sends. The sender recovers from a stale epoch inside its
+crypto transaction, and processing events there would deadlock, so the extension declines that recovery
+instead of waiting for live.</p>
+<p>Uploads can outlive a dismissed extension, so the share sheet stays open while they run: the extension
+encrypts and uploads every file before it holds the account live, reports progress, and stops when the
+user cancels. Uploading needs the account's token, and neither its database nor CoreCrypto, so the
+extension holds the account only for a moment to read the conversation, the file rules and where the
+files go, and again to send. The app and the NSE can take the account meanwhile, so a push during a long
+upload is read and a call rings. A token refresh takes the account for that moment.</p>
+<p>Whenever the extension takes the account, it waits for another app extension that holds it, in practice
+the NSE, which gives the account up within its own budget: up to 20 seconds, and never longer than the
+send's budget. The lock file's holder record says whether the holder is an app extension. The app may
+keep the account, so after 3 seconds the extension hands the share to the app instead (ADR 13). It does
+the same when the app asks for the account before anything is stored: the app posts a Darwin notification
+when it enters the foreground or a call arrives, and the extension treats its host leaving the foreground
+the same way, because iOS then suspends it. An upload in flight stops, and the app uploads the files
+again. The same applies once the hold's socket is live, while it catches up; the connection itself is not
+interrupted. Once the extension stored a message, the send finishes within its budget: stopping it then
+could send the message twice.</p>
+<p>Nothing is stored until every upload succeeded; each file then becomes an uploaded asset
+message, so a message that fails to send is retried in the app without uploading again. The extension
+follows the app's file rules: file sharing, allowed types and size limits. Cells files use the app's
+Cells transport as unpublished drafts. One multipart message is stored with its caption before publication.
+Before storage, cancellation or rejection cancels those draft versions. After storage, the message owns
+publication and retry; a failed publish keeps the message retryable. Publication checks server state so
+retrying a sent-but-unacknowledged publish does not publish the same version again.
+This path takes explicit files and never reads or consumes the conversation's composer draft.</p>
+<h2>Consequences</h2>
+<p>The app and extensions share one sending path, so changes to it affect both. Notification actions and
+receipts can reuse the slim sender later. The hold still needs validation on signed devices (memory,
+time and push suppression while the socket is open).</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse13">13. Sharing While the App Owns the Account</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse13" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>13. Sharing While the App Owns the Account</h1>
+<p>Date: 2026-10-17</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p><a href="0011-nse-account-runtime-ownership.md">ADR 11</a> lets one process at a time own an account: the app while it is in the foreground or in a call,
+otherwise the NSE or the share extension, briefly. <a href="0012-sending-from-extensions.md">ADR 12</a> lets the share extension send by
+owning the account and keeping it live.</p>
+<p>When the app owns the account, the share extension cannot. This is a normal situation: the user shares
+from inside Wire to Wire, shares during a Wire call, or uses iPad split view with Wire in the foreground.</p>
+<p>The extension must not act as a second owner. It may not write the account database, use CoreCrypto,
+refresh tokens or open a WebSocket while the app owns the account. A pending message written
+behind the app would not be sent either: on iOS, Kalium does not schedule pending messages, and the
+app's queries see another process's writes only when it takes the account back.</p>
+<p>iOS does not let an app hide its own share extension from its share sheet: <code>excludedActivityTypes</code>
+applies only to system activities.</p>
+<h2>Decision</h2>
+<p>When the app owns the account, the share extension hands the share to the app. The app sends it with
+its own use cases, as if the user had sent it from the conversation.</p>
+<p><strong>The outbox.</strong> Each account has an outbox in the App Group, outside the account directory and named
+with ADR 11's account hash. An entry is a directory with a request and the extension's own copies of
+the files. The request names the conversation, the text, each file's name, type and media size, and one
+message ID per item. The extension writes the entry under <code>staging/</code> and publishes it by renaming it into
+<code>ready/</code>. A rename within one file system is atomic, so the app never sees a partial entry. The
+extension then posts a Darwin notification. Entries are protected until first unlock, because the app
+may import during a call while the device is locked, and are excluded from backups.</p>
+<p><strong>Claiming.</strong> The app claims an entry by renaming it from <code>ready/</code> to <code>claimed/</code>, which also tells the
+extension that the app has it. The app claims only while it owns the account, whether or not it is live
+yet: when notified, and when it takes an account. Within the app, one importer at a time serves an
+account. It claims on every notification, even while an earlier import waits for the account to catch up, and
+imports one share at a time.</p>
+<p><strong>Importing.</strong> The app imports files first, then the text, as ADR 12 sends them. Each item keeps its
+message ID from the request, and the app skips an item whose message already exists. A crash or a
+background handoff during an import therefore stores nothing twice: the next import finishes the
+entry. Catching up can change the rules, so the app first waits until the account caught up, then
+checks the conversation with the extension's own rules (ADR 12's share blocks and file rules). If a
+rule now refuses it, the app stores nothing. The import stores each message itself; only sending goes
+on without it, so an import cancelled before a message is stored stores and sends nothing. A Cells
+share whose upload fails stores nothing and stays claimed: the app uploads it again while it serves
+the outbox, less and less often, until the share is a day old. Stored
+messages belong to the app: they upload, send, fail and retry in the conversation like messages from
+the composer. The app then removes the entry. Nothing goes back to the extension: when the app could
+not store a share completely, it tells the user with a local notification.</p>
+<p><strong>The picker.</strong> The extension cannot list conversations while the app owns the account, and it must not
+open the app's database. It asks the app with a Darwin notification. For each account it owns, the app
+writes a snapshot: the account name, its file rules, and the conversations the extension may share to,
+built by the same code as the extension's own list. The extension deletes any old snapshot before it
+asks, and deletes each snapshot once read. A snapshot holds conversation names, so it is written only on
+request, protected while the device is locked, and excluded from backups. A request or a snapshot more
+than a minute old is deleted the next time the app serves the outbox: its sheet stopped waiting. The app answers these
+requests on their own, so a share being imported never keeps a sheet waiting for its list.</p>
+<p><strong>The sheet.</strong> When the app does not answer, the account is busy for another reason, usually the NSE.
+Then the extension retries opening the account itself until its budget ends. Who sends is decided when
+the user sends, not by who listed the conversations: the extension takes the account if it can, waits for
+another extension that holds it, and hands the share off when the app holds it, or asks for it before
+anything is stored (ADR 12). A running app claims the share as it is rung, so the sheet looks for a moment
+whether its entry left <code>ready/</code>: if so it closes, as after a send; if not it says that Wire will send the
+share when Wire is opened.</p>
+<p><strong>Not a second lock.</strong> A lock that only the app holds would tell the extension that the app owns the
+account. It would not tell it that the app will take the share, and checking two locks one after the
+other races with the app releasing them. The app's claim answers both. The account lock's holder record
+says whether an app extension holds it; that only decides how long the extension waits before it hands
+the share off.</p>
+<h2>Implementation</h2>
+<p>Kalium's share module holds the outbox, the app's importer and its snapshot writer. The app runs them
+with <code>serveShareExtension</code>; the iOS app posts and observes the Darwin notifications.</p>
+<h2>Consequences</h2>
+<p>Only the app imports. A share left in the outbox waits for the app to own the account live: the share
+extension and the NSE do not send other shares, which keeps their memory and time budgets unchanged.
+Entries and snapshots add plaintext copies in the App Group, protected like the account's own files
+and removed once imported or read. A share that a rule refuses at import was shown as allowed in the
+picker; the app reports it.</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse14">14. Keyset pagination and a smaller message list model</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse14" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>14. Keyset pagination and a smaller message list model</h1>
+<p>Date: 2026-09-05</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The existing message timeline uses numeric offsets over <code>MessageDetailsView</code> and returns full
+<code>Message.Standalone</code> objects. <code>MessageExtensionsImpl.getPagingSource</code> uses
+<code>AsyncQueryPagingSource</code>. Each load counts messages and selects from <code>MessageDetailsView</code> with
+<code>ORDER BY date DESC LIMIT ... OFFSET ...</code>. The view includes full sender details, asset credentials,
+unknown and failed-decryption payloads, quotes, and collection aggregates. Multipart attachments
+then require one additional query per multipart message.</p>
+<p>The Android app requests 20 messages per page, 60 initially, and prefetches at a distance of 30.
+Its mappers use only part of each full message, but also need enough information for every supported
+bubble, system event, status, quote, reaction, and attachment. Some system events and delivery
+failures cause additional user queries during per-message mapping. Android also uses placeholders
+and numeric positions for unread and searched-message navigation.</p>
+<p>These are code findings, not measured performance results.</p>
+<h2>Decision</h2>
+<p>Add a separate API that uses keyset pagination over message keys and a dedicated <code>MessageListItem</code>
+model containing the data needed to render the timeline. The new path avoids deep-offset traversal
+and unused message details. See the <a href="../guides/message-timeline.md">API guide</a> for session lifetime,
+anchors, and adoption.</p>
+<ul>
+<li>Add a separately named keyset entry point. Preserve the existing API's signatures, full-message
+return types, offset semantics, and behavior. Consumers opt into the new API explicitly.</li>
+<li>Order each conversation by <code>creation_date DESC, id DESC</code>. Use the exact stored timestamp and
+SQLite's ID ordering in the cursor. The ID resolves timestamp ties deterministically.</li>
+<li>Select a bounded page of keys using an indexed cursor predicate, then load list data only for
+those keys. Return at most the requested number of items, with one extra key used to detect
+another page. Batch attachments and related users for the selected page.</li>
+<li>Introduce a typed <code>MessageListItem</code> contract. Keep rendering data and references for actions.
+Resolve full details through existing message and asset APIs when an action needs them.
+Do not construct full messages and discard fields afterward.</li>
+<li>Provide latest, older, newer, and around-message loading. Consumers adopting the new API replace
+timeline positions and placeholders with message anchors. Keep unread counts for badges,
+outside the new paging path.</li>
+<li>Keep the query and list model in shared code. Expose concrete page and result types usable by
+Swift, with an Android Paging adapter for the current app. Compose and SwiftUI retain their
+native UI behavior. This work does not introduce a module or a general pagination framework.</li>
+<li>Treat pages as part of an invalidatable database generation. Refresh around the visible message
+when relevant data changes, including changes to the stored timestamp. A cursor does not freeze
+a message's position across writes.</li>
+</ul>
+<p>The active path is chronological. <code>PendingMessagesPagingSource</code> and pending-specific SQL exist,
+but <code>getPagerForConversation</code> does not use them. The keyset API preserves the active ordering.
+A future pending-first mode needs a separate ordering contract.</p>
+<h3>Rollout gates</h3>
+<p>Client adoption waits for these gates. Release gates are semantic parity, no offsets or per-load
+total count in the new timeline path, indexed cursor traversal, page-scoped child queries, and lower
+measured data/allocation cost on the mixed-content fixtures. Deep-page timing must not grow with the
+number of earlier pages; investigate filter selectivity and query plans if it does. First-load and
+write regressions need an explicit explanation before adoption. Set device-specific latency and
+memory thresholds from a recorded baseline rather than a predicted percentage improvement.</p>
+<p>The <a href="../../test/benchmarks/message-timeline.md">message timeline benchmarks</a> cover offset/full
+entities, keyset page assembly, public list mapping, and around-message loads on the JVM and Android.
+An isolated keyset/full-view control still needs coverage. Device measurements also need the iOS
+production driver, cold/warm runs, p50/p95 query and end-to-end mapping time, SQL statement count,
+mapped object count, allocated bytes, retained heap, index size, write cost, and frame timing while
+scrolling and applying incoming messages.</p>
+<h2>Consequences</h2>
+<p>Adding only a cursor to <code>MessageDetailsView</code> would reduce offset work while retaining unnecessary
+data and per-message attachment queries. A smaller projection with offsets would retain deep-page
+traversal. The keyset API addresses both costs.</p>
+<p>A permanently materialized timeline table would require extra writes and synchronization when
+users, receipts, reactions, quotes, or attachments change. Start with indexed reads from existing
+tables and page-scoped batch queries. Consider persisted summaries only if measurements show a
+remaining problem that needs them.</p>
+<p>Keyset pages do not provide arbitrary global row numbers. Android must migrate navigation,
+scroll-to-latest, and refresh anchoring together with paging. Equal-timestamp messages gain a
+defined order that the existing query does not specify. Relevant writes can still move messages;
+generation invalidation and anchor restoration handle that case.</p>
+<p>Support and test both pagination APIs during the initial adoption period. Target deprecation of the
+offset timeline API a few months after the new API ships, with the exact release recorded in the
+migration tracking issue. Deprecation keeps the old API available and working; it does not remove
+it. Decide removal separately after consumers migrate and the supported compatibility window closes,
+following <a href="0009-public-api-abi-and-changelog-governance.md">ADR 9</a>. Do not add an offset-to-cursor
+adapter that scans history or silently route existing callers through the new contract. Full-message
+detail APIs remain supported. Search-result lists, media galleries, exports, and remote history
+cursors remain separate work.</p>
+<p>SQLite documents the deep-offset cost and indexed tuple alternative in its
+<a href="https://www.sqlite.org/rowvalue.html#scrolling_window_queries">scrolling-window example</a>.
+Android Paging supports custom keys and refresh anchoring through
+<a href="https://developer.android.com/reference/kotlin/androidx/paging/PagingSource"><code>PagingSource</code></a>.</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse15">15. Keyset-Paginated Conversation List</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse15" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>15. Keyset-Paginated Conversation List</h1>
+<p>Date: 2026-09-04</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>The existing conversation-list flow is a public compatibility surface built on a wide joined view, a count query, and offset pagination. Deep loads still scan or sort preceding rows, unread aggregation is not restricted to the requested page, and the returned conversation details contain substantially more data than the list renders.</p>
+<h2>Decision</h2>
+<p>Add a separate common Kalium conversation-list flow and leave the legacy flow, models, configuration, and behavior unchanged. The new public API will return a dedicated sealed <code>ConversationListItem</code> hierarchy for the four currently paginated sources: all conversations, groups, channels, and one-to-one conversations; archive mode and contains-search remain supported, while favorites and custom folders remain on their existing flows.</p>
+<p>The <a href="../guides/conversation-list.md">conversation list guide</a> describes the public contract.</p>
+<p>Order eligible conversations only by stored <code>Conversation.last_modified_date</code> descending and qualified conversation ID ascending. Do not order by name, unread state, pending-connection update time, or joinable calls, and do not change the existing writers of <code>last_modified_date</code>. A public <code>ConversationListPosition</code> will contain the old activity time and conversation-ID tie-breaker so the app can restore the same approximate ordering neighborhood without following a conversation that later moved.</p>
+<p>Use a cursor-keyed Paging source with no count, placeholders, or arbitrary jumps. Normal loading appends older items; prepend and centered refresh are also supported so an invalidated or restored deep viewport can reach both newer and older items. Android will continue to own pixel-offset and query-identity persistence.</p>
+<p>For each load direction, use an <code>AS MATERIALIZED</code> CTE to select the eligible page keys and apply the keyset boundary, ordering, and limit there. Hydrate only those keys with the narrow row projection, saved-draft or last-message preview, and five page-local unread counters. This requires SQLite 3.35 or newer; bundling a modern SQLite binary for the unencrypted Android path and supporting older SQLite runtimes are outside this decision.</p>
+<p>Reuse the existing conversation-list membership, order, last-message, and unread invalidation keys, together with the <code>MessageDraft</code> table notification key. Draft writes invalidate loaded pages so previews update without rebuilding the pager on return. Folder changes and call changes do not invalidate the new Paging source. Joinable-call state remains an Android-observed overlay rather than part of the Kalium page or its ordering.</p>
+<p>Add a global composite recency index and benchmark a second type-prefixed recency index. Ship the type-prefixed index only if it materially improves sparse filtered sources without increasing end-to-end message-write median or p95 latency by more than 10 percent.</p>
+<h2>Considered Options</h2>
+<ul>
+<li>Reusing the legacy view with a cursor was rejected because it would retain most of the projection, join, grouping, and first-page costs.</li>
+<li>A separate visible-row unread stream was deferred because indexed page-local counters retain one self-contained list flow; it can be reconsidered if invalidation churn is still material.</li>
+<li>A timestamp-only restoration position was rejected because conversations can share a millisecond timestamp; the conversation ID is retained only as the old position's deterministic tie-breaker.</li>
+<li>A new activity-time invalidation key was rejected because the existing order key is correct and substantially simpler, despite occasional unnecessary invalidation from pending-connection timestamp changes.</li>
+<li>Full-text search was deferred; contains-search keeps its current semantics and is benchmarked separately because keyset pagination cannot make a leading-wildcard search bounded.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>Pending connections no longer receive special recency from <code>Connection.last_update_date</code>; they use the stored conversation activity time like every other list item.</li>
+<li>Process-death restoration requires the app to save the list position and pixel offset. The internal page cursor remains composite and deterministic.</li>
+<li>The new API and models are additive public ABI. Legacy consumers continue to use the unchanged offset flow.</li>
+<li>Non-search loads must avoid count queries, global unread scans, and temporary ordering B-trees. Correctness tests must cover equal timestamps, membership parity, append, prepend, centered refresh, invalidation, and missing or duplicated rows.</li>
+<li>The accepted performance gates compare the new and legacy flows on representative Android SQLCipher data: first-page median at most 50 percent of legacy, middle/deep median at most 1.25 times the new first-page median, and deep-page p95 at most 1.5 times the new first-page p95.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse16">16. Native End-to-End Encrypted Polls</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse16" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>16. Native End-to-End Encrypted Polls</h1>
+<p>Date: 2026-10-06</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Polls are currently possible only through services or bots that send composite
+messages with buttons. Composite messages store a text body and a list of
+buttons. <code>ButtonAction</code> tells the composite author which button a user picked,
+and <code>ButtonActionConfirmation</code> from the author marks the self user's choice as
+selected. The bot owns the result. Clients store only their own selection, so
+they cannot show counts, percentages, or who voted for what.</p>
+<p>Bot polls must keep working for existing service integrations.</p>
+<h2>Decision</h2>
+<p>Add native poll content to Kalium as a separate message type. Do not extend
+composite messages. Bot polls keep <code>COMPOSITE</code>, <code>ButtonContent</code>, <code>ButtonAction</code>,
+and <code>ButtonActionConfirmation</code> unchanged.</p>
+<h3>Protocol</h3>
+<p>Add two <code>GenericMessage</code> oneof entries:</p>
+<ul>
+<li><code>Poll poll = 31</code>, a regular timeline message with the question, ordered
+options (stable id and text), <code>allow_multiple_answers</code>, and the standard
+<code>expects_read_confirmation</code> and <code>legal_hold_status</code> flags. The message id is
+the poll id.</li>
+<li><code>PollVote pollVote = 32</code>, a signaling message with the poll message id and
+the sender's complete current selection. An empty selection retracts the vote.</li>
+</ul>
+<p>Both are sent through the normal end-to-end encrypted pipeline. No bot or
+server takes part in voting or tallying.</p>
+<p>Votes are never anonymous. Every client receives the sender of each encrypted
+vote and needs it to keep one current vote per user. A setting that only hides
+names in the UI would suggest an anonymity guarantee that the protocol does not
+give, so there is no such setting.</p>
+<p>A <code>Poll</code> is sent with <code>unknownStrategy = DISCARD_AND_WARN</code>. Clients without poll
+support show an unsupported-message notice instead of silently dropping it.
+<code>PollVote</code> keeps the default <code>IGNORE</code>. The ephemeral message format cannot carry
+polls, so polls are never self-deleting. Clients should not offer poll creation
+while self-deleting messages are active.</p>
+<h3>Storage and rules</h3>
+<ul>
+<li><code>PollContent</code> stores the question, <code>allow_multiple_answers</code>, and the options
+as JSON encoded in Kotlin. Options never change after creation. Kotlin
+encoding means option text is never escaped by SQL string concatenation.</li>
+<li><code>PollVoteContent</code> stores the latest vote of each user, keyed by conversation,
+poll, and voter. A vote replaces the stored vote only if it is not older, so
+out-of-order delivery cannot bring back an old selection. A retraction is
+stored as an empty selection for the same reason.</li>
+<li>A vote is valid when the poll exists locally, every option id belongs to the
+poll, and a single-answer poll has at most one option. Repeated ids are
+removed. <code>PollMessageDAO.recordVote</code> checks this in the same transaction that
+stores the vote. Invalid votes and votes for unknown polls are dropped and never
+buffered, so a client's result only depends on the history it has.</li>
+<li>Received polls drop options with a repeated id.</li>
+<li>Deleting a poll for everyone removes its poll content and votes.</li>
+<li><code>POLL</code> counts as a last-message type. Conversation lists, previews, and
+notifications show the poll question.</li>
+<li>The legacy database backup exports and imports both poll tables.</li>
+<li>The message timeline loads poll content, votes, and voters with each page as
+<code>MessageListContent.Poll</code>, and a new vote invalidates the open timeline.</li>
+<li>The notification service extension stores received polls and votes with the
+same validation as the app, so polls and votes that arrive in the background
+are not lost.</li>
+</ul>
+<h3>Sending</h3>
+<p><code>SendPollMessageUseCase</code> validates 2 to 10 distinct, non-blank options and a
+non-blank question. It persists the poll and sends it like a location message,
+including the pending-message retry.</p>
+<p><code>SendPollVoteUseCase</code> stores the self user's vote before sending it, so results
+update at once. If sending fails, it restores the previous vote, unless a newer
+vote replaced it in the meantime, and returns a failure so the UI can tell the
+user.</p>
+<h3>Replies</h3>
+<p>A text message can quote a poll. A quote carries the SHA-256 of the quoted
+message, so a reader can check that the person replying saw the same content.
+Proteus encrypts a copy for each recipient, so a sender could show recipients
+different options under one poll id. The poll hash therefore covers everything
+that is fixed at creation, in this order:</p>
+<ul>
+<li>the bytes <code>FE FF</code>;</li>
+<li>the question;</li>
+<li>the number of options, as a 4-byte big-endian integer;</li>
+<li>each option's id and text, in the poll's order;</li>
+<li><code>allow_multiple_answers</code>, as one byte, 1 or 0;</li>
+<li>the poll's time in seconds, as an 8-byte big-endian integer, as for text.</li>
+</ul>
+<p>Each string is UTF-16BE, preceded by its length in bytes as a 4-byte big-endian
+integer, so two different polls never encode to the same bytes. Votes are not
+part of the hash. <code>QuotedMessageDetails.Poll</code> gives the UI the question. Clients
+without poll support cannot verify the quote and show it as unavailable, like a
+quote of any message they cannot read.</p>
+<h2>Consequences</h2>
+<p>Poll creation and voting stay end-to-end encrypted and work without bots. Every
+client derives the same result from the votes it has received. A client that
+missed the original poll ignores later votes for it.</p>
+<p>Older clients show an unsupported-message notice for native polls. Bot polls
+behave as before.</p>
+<p>The UI decides how to present the results. It must not suggest that votes are
+anonymous.</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-unknown">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse17">Tracked asset message sends</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-question"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse17" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>Tracked asset message sends</h1>
+<p>An application may need to finish an asset message send after its conversation screen closes and keep its account available until sending or cancellation has finished. Kalium exposes a tracked upload handle with an identity for each attempt, the persisted message identity, terminal completion and cancellation for that attempt. Completion follows both the asset upload and the final message send, including removal of the message-visibility monitor and cancellation cleanup; the existing scheduler remains available for callers that only need confirmation of local persistence.</p>
+<p>A caller cancelled before receiving a handle waits for any started attempt to stop; cancellation marks the persisted message as failed so it remains retryable. Retries recheck the current file-sharing policy, retain the persisted message identity and reuse its remote asset when uploading already succeeded. Tracked attempts disable automatic pending-message resend so an application retry has one owner; the existing scheduler retains its configured resend behavior. Progress reports actual lifecycle phases because the current upload repository exposes no transferred-byte count.</p>
+<p>Persisted-message retries can use <code>RetryFailedMessageAndAwaitUseCase.invoke</code> to keep upload and final send in the caller's structured lifetime. Cancellation leaves unfinished messages retryable; an already successful send is not rewritten as failed.</p>
+<p>Cells uses its existing coordinator with a cancellation barrier that joins the selected worker and transfer cleanup. Attachment drafts opt into a session-owned registry: accepted operations wait for an application owner to claim them before preparation starts. Cancellation captures a particular transfer attempt, so delayed cleanup cannot cancel a later retry of the same node. Terminal outcomes are explicit; disappearance from the active upload map is not evidence of success. Android callers that do not opt in retain the existing scheduling path.</p>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse18">18. Hash-sharded iOS receiving tests</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse18" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>18. Hash-sharded iOS receiving tests</h1>
+<p>Date: 2026-12-01</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>iOS CI runs the affected iOS tests in parallel macOS jobs called shards. Before this decision, the
+workflow had four shards: <code>logic</code>, <code>data</code>, <code>receiving</code> and <code>extensions</code>. Each shard runs whole
+modules.</p>
+<p>The <code>receiving</code> shard runs one Gradle task, <code>:domain:messaging:receiving:iosSimulatorArm64Test</code>. It
+was the slowest shard. Over the 95 successful pull request runs from 2026-11-24 to 2026-12-01, its
+job took a median of 44.1 minutes, against 32.9 minutes for <code>logic</code>, the next slowest shard. It
+finished last in 70 of those 95 runs, so it set the length of the iOS check on most pull requests.</p>
+<p>A split by module, package or class cannot balance this shard. One class,
+<code>NotificationProcessorNativeTest</code>, takes about 98% of the module's test time: 1433 of 1453 seconds
+in the measured runs. Its 494 tests are short, with a median of 1.5 seconds and a maximum of
+27 seconds.</p>
+<p>A first split assigned that class's methods to two halves by the first letter of each method name.
+The halves were balanced, but the patterns were chosen by hand. A renamed or moved class made the
+first half run zero tests, and the job still passed. The Kotlin Gradle plugin sets
+<code>failOnNoMatchingTests = false</code> on native test tasks, so Gradle does not report an include filter
+that matches nothing.</p>
+<h2>Decision</h2>
+<p>Split the <code>receiving</code> tests into <code>N</code> shards by a stable hash of each test name.</p>
+<ol>
+<li>Each receiving shard builds the test binary and boots the simulator, as every shard does.</li>
+<li><code>scripts/ios/test-shard.py</code> lists the tests in the binary with <code>--ktest_list_tests</code>.</li>
+<li>The script assigns each test to shard <code>crc32(&lt;class&gt;.&lt;method&gt;) % N + 1</code>.</li>
+<li>The script checks every shard, not only its own. It fails if any shard is empty, or if the
+runner's own filter for a shard does not select exactly that shard's tests.</li>
+<li>The script writes the job's tests to an include list, one exact test name per line.</li>
+<li>The test task reads the list through <code>-PreceivingIosTestShardFile=&lt;file&gt;</code>. The build fails if the
+file is empty.</li>
+</ol>
+<p><code>N</code> is <code>RECEIVING_TEST_SHARDS</code> in <code>.github/workflows/gradle-ios-tests.yml</code>. The workflow has one
+matrix entry for each shard: <code>receiving-1</code> to <code>receiving-&lt;N&gt;</code>. A step fails the job if <code>N</code> and the
+number of entries differ.</p>
+<p>Without the property, the test task runs every test, as it did before. Local runs and the other
+shards do not change.</p>
+<p>The Kotlin/Native test runner has no escape for <code>*</code>, <code>,</code> and <code>=</code> in a filter. The script replaces
+these characters with <code>*</code> in a test's pattern. If the wider pattern then matches another test, the
+shard check fails.</p>
+<h2>Consequences</h2>
+<ul>
+<li>A new or renamed test goes to a shard without an edit. Every listed test runs in exactly one
+shard, and the job fails before the tests run if the split is wrong.</li>
+<li>A change to the shard count is one number and one matrix entry for each shard.</li>
+<li>The balance depends on the hash, not on measured times. With <code>N = 2</code>, per-test times from earlier
+runs put the shards at 13.7 and 12.1 minutes of test time, against 12.9 and 12.9 for the
+hand-picked split. Adding or removing tests can move a test to another shard.</li>
+<li>Each shard repeats the fixed job work: setup, the build of the test binaries, the simulator boot
+and the X.509 fixture install. That work takes about 15 to 23 minutes. More shards reduce the test
+time, not this fixed work, and each one adds one macOS job to every run.</li>
+<li>The first green run of the hash split took 41.7 minutes for the iOS check. Three runs without
+the split on the same day took 47.0 to 52.3 minutes. The receiving test step took 16.9 and 18.1
+minutes in the two shards, against 29.7 to 31.3 minutes in one job. That run had a cold build
+cache, because the test files changed.</li>
+<li>After the split, the <code>logic</code> shard sets the length of the iOS check. In the run above it took
+38.1 minutes, against 38.7 for the slower receiving shard, and 26 of those minutes were the build
+of its test binaries. More receiving shards do not shorten the check until that build gets
+faster.</li>
+<li>Only <code>receiving-1</code> saves the build-output cache on develop, so the shards do not write the same
+cache key at the same time.</li>
+<li>Timing-based assignment gives a better balance but needs stored test times and a fallback for
+new tests. A split of <code>NotificationProcessorNativeTest</code> into smaller classes would allow a
+class-level split and smaller test files. That refactor is larger than this decision and is not
+needed for it.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-accepted">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse19">19. Host Wire&#39;s detekt rules in Kalium as an included build</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-check"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse19" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>19. Host Wire's detekt rules in Kalium as an included build</h1>
+<p>Date: 2026-11-25</p>
+<h2>Status</h2>
+<p>Accepted</p>
+<h2>Context</h2>
+<p>Wire's custom detekt rules lived in <code>wireapp/wire-detekt-rules</code>. Each push to <code>main</code> committed a jar to
+<code>dist/</code>, and consumers downloaded it from <code>raw.githubusercontent.com</code> through an ivy repository. The workflow
+ran no tests. Kalium, wire-android and wire-prism each pinned a jar version by hand, so they ran different,
+untested binaries, and two of the six rules had no tests.</p>
+<p>Kalium is part of every consumer: wire-android and wire-prism include it as a submodule and an included build.
+Rules that check Kalium's logging API, such as log-safety rules, must change in the same commit as that API.</p>
+<h2>Decision</h2>
+<p>Keep the rules in <code>detekt-rules/</code>, a standalone Gradle build, and include it from <code>settings.gradle.kts</code> with
+<code>includeBuild(&quot;detekt-rules&quot;)</code>. Consumers declare <code>detektPlugins(&quot;com.wire.kalium:detekt-rules&quot;)</code> with no version,
+and Gradle builds the rules from source. The rules compile against the detekt and Kotlin versions in
+<code>gradle/libs.versions.toml</code>.</p>
+<p>The build publishes <code>com.wire.kalium:detekt-rules</code>, not <code>com.wire:detekt-rules</code>. The apps still pin the external jar
+under <code>com.wire:detekt-rules:&lt;version&gt;</code>, and Gradle substitutes an included build for any dependency with a matching
+coordinate, whatever the version. A shared coordinate would swap the apps' jar for these sources on the Kalium bump
+and silently drop <code>EnforceTestCoreUIWaitRule</code>. With a distinct coordinate each app switches in its own change.</p>
+<p>The rules have one version per Kalium commit. wire-android and wire-prism get that version through their Kalium
+pin. A rule and the API it checks change in one pull request, and CI runs the rule tests.</p>
+<p><code>EnforceTestCoreUIWaitRule</code> stays outside Kalium because it targets Android UI tests. It moves to an app-side rule
+set loaded next to this one. Detekt loads every rule set on the <code>detektPlugins</code> configuration, so each app can add
+its own set. Rule-set ids, Maven coordinates and <code>RuleSetProvider</code> class names must not overlap. Never load both
+coordinates at once: both jars ship <code>com.wire.detekt.WireRuleSetProvider</code>, only one is loaded, and the other's rules
+stop running without an error.</p>
+<p>An app switches in one change: replace <code>detektPlugins(&quot;com.wire:detekt-rules:&lt;version&gt;&quot;)</code> with
+<code>detektPlugins(&quot;com.wire.kalium:detekt-rules&quot;)</code>, delete <code>wireDetektRulesRepo()</code>, and move
+<code>EnforceTestCoreUIWaitRule</code> into the app's own rule set. Until then the app keeps the external jar.</p>
+<h2>Options considered</h2>
+<ul>
+<li><strong>Keep the external repository and add a test workflow.</strong> Smallest change, but every rule change needs a bump in
+each consumer and the versions can still drift.</li>
+<li><strong>Publish to Maven Central or GitHub Packages.</strong> Same drift. GitHub Packages needs a token to read, and Maven
+Central needs a release process for an internal tool.</li>
+<li><strong>Add the external repository to Kalium as a submodule.</strong> One version, but a rule change takes three pull
+requests, and Kalium's CI would need recursive submodule checkout.</li>
+<li><strong>Put the rules in wire-android.</strong> Kalium's CI cannot see them, so Kalium keeps the jar and the two-version
+problem returns.</li>
+<li><strong>Gradle source dependencies.</strong> Incubating, and each consumer still pins its own revision.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>No jar, ivy repository or <code>isChanging</code> dependency remains in Kalium.</li>
+<li>A detekt upgrade happens in Kalium first. Consumers follow through their Kalium pin.</li>
+<li>A running Gradle daemon keeps the rule classes it loaded. After a rule edit, run <code>./gradlew --stop</code> before
+<code>detekt</code>. CI is not affected.</li>
+<li><code>detekt-rules</code> is excluded from Kalium's own <code>detekt</code> run and from the root project list, so its code follows its
+own conventions and is verified by its tests.</li>
+</ul>
+</div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default">
+                <div class="panel-heading adr-pending">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" href="#collapse20">20. Log data policy</a>
+
+                        
+                        <i class="adr-icon fas fa-fw fa-hourglass-half"></i>
+                        
+
+                    </h4>
+                </div>
+                <div id="collapse20" class="panel-collapse collapse">
+                    <div class="panel-body"><h1>20. Log data policy</h1>
+<p>Date: 2026-11-25. Revised 2026-12-16: hosts, domains and URL paths are logged in clear. Revised 2026-12-23: URLs in the messages of failed API calls are masked.</p>
+<h2>Status</h2>
+<p>Proposed</p>
+<h2>Context</h2>
+<p>No document says what a log may contain, so each case is decided in review. Logs reach logcat, log files that users send to support, and DataDog. Android sends logs to DataDog from its <code>dev</code>, <code>alpha</code> and <code>beta</code> builds. <code>alpha</code> and <code>beta</code> are the internal builds that Wire staff use. prism's iOS app also sends them from production builds. Today they can hold credentials and full IDs. HTTP failure logs print the exception message, and Ktor messages carry the full URL, query credentials included (kalium#4786).</p>
+<p><code>ObfuscateUtil</code> said IDs may be logged in clear &quot;according to the agreed policy&quot;, but that policy was never written down. Lint rules, canary tests and reviews need one table to check against.</p>
+<p>Kalium writes most logs and owns the shared logger, so the policy lives here. Applications link it and do not copy it.</p>
+<h2>Decision</h2>
+<p>A log line follows the rule for each kind of data it carries.</p>
+<p>| Data | Prod logs |
+| --- | --- |
+| Credentials: tokens, push tokens, guest link <code>code</code> and <code>key</code>, signatures, passwords, <code>access_token</code> | Never. Fully masked (<code>***</code> or <code>{}</code>), no hint. |
+| IDs: user, conversation, client, team | The first 7 characters, then <code>***</code> (<code>9a1d6c0***</code>). In a qualified ID (<code>uuid@domain</code>) only the UUID is hinted. |
+| Backend hosts and domains, Wire-owned or customer, also inside paths and qualified IDs | In clear. They name a server, not a person. |
+| URL paths | In clear. An ID-shaped segment (UUID, client ID) gets the ID hint. A credential segment, such as the push token in <code>push/tokens/{token}</code>, is fully masked. |
+| Query values | In clear by default, such as <code>size</code>, <code>page</code> and <code>cursor</code>. Credential keys (tokens, signatures, <code>access_token</code>, guest link <code>code</code> and <code>key</code>, push tokens) are fully masked, with no hint. ID keys and ID-shaped values (<code>client</code>, <code>since</code> holding a notification ID) get the ID hint. Content (emails, phone numbers, handles) is masked. |
+| Exception messages | HTTP failure logs show the exception class only. Logs of a failed API call keep the message and stack trace, with each URL in them reduced to its host and path under the rules above and its whole query masked. Other exception logs keep the full message for now. |
+| Content: message text, file names, file paths, emails, phone numbers, handles | Never, not even a hint. Log a type, size or count instead. |
+| Event names, error codes, counts, durations | Allowed. |</p>
+<pre><code class="language-text">before: nginz-https.acme-corp.com/v9/users/acme-corp.com/9a1d6c0e-…?client=5f2b9e7c4d1a
+after:  nginz-https.acme-corp.com/v9/users/acme-corp.com/9a1d6c0***?client=5f2b9e7***
+</code></pre>
+<p>Rules that apply to every row:</p>
+<ul>
+<li>The table applies to every level, sink, tag, structured attribute and exception. One exception for now: exception messages outside HTTP failure logs and failed API calls are logged in full, and they can hold file paths or other content. A later change brings them under the content row and revises this ADR.</li>
+<li>Every build follows the table, including <code>alpha</code> and <code>beta</code>. They are internal builds on the production backend, and they may log and send to DataDog, but their log content follows the same rules. Kalium does not know the build type. A rule that lets one build type log more needs a revision of this ADR, and credentials stay masked.</li>
+<li>Hints are prefixes of the real value, so they are stable across installs and log lines.</li>
+<li>A value no longer than its hint is fully masked, because the hint would show all of it.</li>
+<li>A path segment or query value is masked only when a rule above covers it. An uncovered one is logged as it is, so a new credential key or content key needs a rule.</li>
+<li>Changes to the policy go through this ADR. Code does not restate the table. It links here.</li>
+</ul>
+<h2>Consequences</h2>
+<p>Reviews, lint rules and canary tests check against one table. Support can still match log lines that belong to the same conversation or device, because IDs keep a short prefix and hosts and domains are in clear.</p>
+<p>A short prefix is still real data, and 7 characters narrow an ID a lot. We accept that for support. Hosts and domains in clear name a customer's backend. We accept that too, because they are not secret and they make a log line useful. A keyed hint per install, replacing the prefix, is possible later work. It is not decided here and would revise this ADR.</p>
+<p>Retained logs, meaning files already on devices and in support bundles, are not covered. Each application decides how to treat them.</p>
+<p>Existing code that logs more than the table allows is a bug against this ADR. For example, the JSON body redactor does not hint IDs yet. The sanitizing code and the tests that enforce the table follow in separate changes.</p>
+</div>
+                </div>
+            </div>
+            
+        </div>
+        <footer>
+            Generated with &lt;3 using ADR Viewer
+        </footer>
+        
+    </body>
+</html>
